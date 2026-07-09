@@ -1,0 +1,2799 @@
+{
+  "query": "\"telluride neuromorphic\"",
+  "search_url": "https://scholar.google.ch/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5",
+  "complete": true,
+  "scholar_total_estimate": null,
+  "total_results": 310,
+  "papers": [
+    {
+      "rank": 1,
+      "title": "Frontiers in neuromorphic engineering",
+      "year": "2011",
+      "citations": 292,
+      "authors": "G Indiveri, TK Horiuchi",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2011.00118/full"
+    },
+    {
+      "rank": 2,
+      "title": "Research topic: neuromorphic engineering systems and applications. A snapshot of neuromorphic systems engineering",
+      "year": "2014",
+      "citations": 6,
+      "authors": "T Delbruck, A Van Schaik, J Hasler",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00424/full"
+    },
+    {
+      "rank": 3,
+      "title": "Compiling probabilistic, bio-inspired circuits on a field programmable analog array",
+      "year": "2014",
+      "citations": 19,
+      "authors": "B Marr, J Hasler",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00086/full"
+    },
+    {
+      "rank": 4,
+      "title": "Workshop on Neuromorphic Engineering",
+      "year": "2005",
+      "citations": 0,
+      "authors": "CO Telluride",
+      "venue": "Workshop background",
+      "scholar_id": "https://www.academia.edu/download/74093364/WORKSHOP_ON_NEUROMORPHIC_ENGINEERING20211102-13186-1sqvdwx.pdf"
+    },
+    {
+      "rank": 5,
+      "title": "Neuromorphic is dead. Long live neuromorphic.",
+      "year": "2025",
+      "citations": 27,
+      "authors": "G Indiveri",
+      "venue": "Neuron",
+      "scholar_id": "https://www.cell.com/neuron/abstract/S0896-6273(25)00708-1"
+    },
+    {
+      "rank": 6,
+      "title": "Neuromorphic engineering systems and applications",
+      "year": "2015",
+      "citations": 4,
+      "authors": "A van Schaik, T Delbruck, J Hasler",
+      "venue": "NA",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=y6xFCgAAQBAJ&oi=fnd&pg=PP1&dq=%22telluride+neuromorphic%22&ots=lWK_fDxqtS&sig=Rv1rgAuDXAGDJDxmtcYb8mTVrZM"
+    },
+    {
+      "rank": 7,
+      "title": "Neuromorphic self-driving robot with retinomorphic vision and spike-based processing/closed-loop control",
+      "year": "2017",
+      "citations": 16,
+      "authors": "KD Fischl, G Tognetti, DR Mendat",
+      "venue": "2017 51st Annual \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7926179/"
+    },
+    {
+      "rank": 8,
+      "title": "A self-driving robot using deep convolutional neural networks on neuromorphic hardware",
+      "year": "2017",
+      "citations": 77,
+      "authors": "T Hwu, J Isbell, N Oros",
+      "venue": "2017 International Joint \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7965912/"
+    },
+    {
+      "rank": 9,
+      "title": "Benchmarks for progress in neuromorphic computing",
+      "year": "2019",
+      "citations": 135,
+      "authors": "M Davies",
+      "venue": "Nature Machine Intelligence",
+      "scholar_id": "https://www.nature.com/articles/s42256-019-0097-1"
+    },
+    {
+      "rank": 10,
+      "title": "Addressing neuron-to-network energy-efficiency gap by investigating neuromorphic processors as a unified dynamical system",
+      "year": "2019",
+      "citations": 0,
+      "authors": "S Chakrabartty",
+      "venue": "NSF Award Number 1935073. Directorate \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2019nsf....1935073C/abstract"
+    },
+    {
+      "rank": 11,
+      "title": "Pay attention, please: Attention at the telluride neuromorphic cognition workshop",
+      "year": "2012",
+      "citations": 1,
+      "authors": "M Slaney",
+      "venue": "IEEE SLTC Newsletter",
+      "scholar_id": "https://www.microsoft.com/en-us/research/wp-content/uploads/2012/11/Slaney2012PayAttentionPlease.pdf"
+    },
+    {
+      "rank": 12,
+      "title": "Neuromorphic sensory systems",
+      "year": "2010",
+      "citations": 489,
+      "authors": "SC Liu, T Delbruck",
+      "venue": "Current opinion in neurobiology",
+      "scholar_id": "https://www.sciencedirect.com/science/article/pii/S0959438810000450"
+    },
+    {
+      "rank": 13,
+      "title": "Gooaall!!!: Why we built a neuromorphic robot to play foosball",
+      "year": "2022",
+      "citations": 11,
+      "authors": "G Cohen",
+      "venue": "IEEE Spectrum",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9729948/"
+    },
+    {
+      "rank": 14,
+      "title": "Live demonstration: Neuromorphic event-based multi-kernel algorithm for high speed visual features tracking",
+      "year": "2014",
+      "citations": 0,
+      "authors": "X Lagorce, C Meyer, SH Ieng, D Filliat",
+      "venue": "\u2026 Circuits and Systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6981681/"
+    },
+    {
+      "rank": 15,
+      "title": "RCN-SC: Research Coordination Network for Design and Testing of Neuromorphic Integrated Circuits",
+      "year": "2023",
+      "citations": 0,
+      "authors": "S Chakrabartty",
+      "venue": "NSF Award Number 2332166. Directorate \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2023nsf....2332166C/abstract"
+    },
+    {
+      "rank": 16,
+      "title": "Integrate-and-fire neurons with spike-timing-dependent plasticity",
+      "year": "NA",
+      "citations": 0,
+      "authors": "G Indiveri",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 17,
+      "title": "Telluride Neuromorphic Workshop",
+      "year": "1998",
+      "citations": 2,
+      "authors": "S Shamma, A Cohen, T Horiuchi, G Indiveri",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 18,
+      "title": "Pinning the tail on the human",
+      "year": "NA",
+      "citations": 0,
+      "authors": "T Horiuchi",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 19,
+      "title": "Telluride Workshop 2004",
+      "year": "NA",
+      "citations": 0,
+      "authors": "R Etienne-Cummings",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 20,
+      "title": "ANNUAL REPORT 2011 NSA TC, IEEE CAS SOCIETY",
+      "year": "NA",
+      "citations": 0,
+      "authors": "J Lu",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 21,
+      "title": "Neuromorphic robot vision with mixed analog-digital architecture",
+      "year": "NA",
+      "citations": 0,
+      "authors": "GCR Race",
+      "venue": "NA",
+      "scholar_id": "https://www.sunnybains.com/wp-content/uploads/2018/07/NME2-2.pdf"
+    },
+    {
+      "rank": 22,
+      "title": "Johns Hopkins Final Report (2021)",
+      "year": "NA",
+      "citations": 0,
+      "authors": "S Schulhoff",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 23,
+      "title": "Spike Neuromorphic VLSI-Based Bat Echolocation for Micro-Aerial Vehicle Guidance",
+      "year": "2007",
+      "citations": 0,
+      "authors": "PS Krishnaprasad",
+      "venue": "NA",
+      "scholar_id": "https://apps.dtic.mil/sti/html/tr/ADA473759/"
+    },
+    {
+      "rank": 24,
+      "title": "RALPH ETIENNE-CUMMINGS",
+      "year": "NA",
+      "citations": 0,
+      "authors": "A Energy",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 25,
+      "title": "Neuromorphic computer vision: overcoming 3D limitations",
+      "year": "NA",
+      "citations": 1,
+      "authors": "R Benosman",
+      "venue": "Vision Institute Pierre and Marie Curie University",
+      "scholar_id": null
+    },
+    {
+      "rank": 26,
+      "title": "A neuromorphic cross-correlation chip",
+      "year": "2011",
+      "citations": 7,
+      "authors": "TJ Hamilton, J Tapson",
+      "venue": "2011 IEEE International Symposium of \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5937703/"
+    },
+    {
+      "rank": 27,
+      "title": "A compact neuromorphic system for ultra\u2013energy-efficient, on-device robot localization",
+      "year": "2025",
+      "citations": 25,
+      "authors": "AD Hines, M Milford, T Fischer",
+      "venue": "Science Robotics",
+      "scholar_id": "https://www.science.org/doi/abs/10.1126/scirobotics.ads3968"
+    },
+    {
+      "rank": 28,
+      "title": "A reconfigurable mixed-signal implementation of a neuromorphic ADC",
+      "year": "2015",
+      "citations": 9,
+      "authors": "Y Xu, CS Thakur, TJ Hamilton, J Tapson",
+      "venue": "\u2026 Circuits and Systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7348415/"
+    },
+    {
+      "rank": 29,
+      "title": "Using FPGA for visuo-motor control with a silicon retina and a humanoid robot",
+      "year": "2007",
+      "citations": 39,
+      "authors": "A Linares-Barranco",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4252855/"
+    },
+    {
+      "rank": 30,
+      "title": "Event-based neuromorphic systems",
+      "year": "2014",
+      "citations": 304,
+      "authors": "SC Liu, T Delbruck, G Indiveri, A Whatley, R Douglas",
+      "venue": "NA",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=_i_xBQAAQBAJ&oi=fnd&pg=PR15&dq=%22telluride+neuromorphic%22&ots=V1c6MH9J8I&sig=lF5e6ir_FwU9F94vV0fB7lRaulU"
+    },
+    {
+      "rank": 31,
+      "title": "Spinnaker 2: A 10 million core processor system for brain simulation and machine learning",
+      "year": "2019",
+      "citations": 244,
+      "authors": "JB Pedersen",
+      "venue": "\u2026 Process Architectures 2017 & 2018: WoTUG \u2026",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=6OOYDwAAQBAJ&oi=fnd&pg=PA277&dq=%22telluride+neuromorphic%22&ots=kXtcviK4G_&sig=Gf9aCEfYePjA1CoydCVWNcP5jDY"
+    },
+    {
+      "rank": 32,
+      "title": "Truehappiness: Neuromorphic emotion recognition on truenorth",
+      "year": "2016",
+      "citations": 118,
+      "authors": "PU Diehl, BU Pedroni, A Cassidy",
+      "venue": "\u2026 joint conference on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7727758/"
+    },
+    {
+      "rank": 33,
+      "title": "A complete neuromorphic solution to outdoor navigation and path planning",
+      "year": "2017",
+      "citations": 23,
+      "authors": "T Hwu, J Krichmar, X Zou",
+      "venue": "2017 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8050981/"
+    },
+    {
+      "rank": 34,
+      "title": "Markov Chain Monte Carlo and Neural Sampling Inference for Graphical Models at the Edge using the SpiNNaker2 Neuromorphic Chip-Multiprocessor",
+      "year": "2024",
+      "citations": 0,
+      "authors": "HY Chae, DR Mendat",
+      "venue": "\u2026 Argentine Conference on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10487118/"
+    },
+    {
+      "rank": 35,
+      "title": "High-speed, real-time, spike-based object tracking and path prediction on google edge TPU",
+      "year": "2020",
+      "citations": 47,
+      "authors": "J Sengupta, R Kubendran, E Neftci",
+      "venue": "2020 2nd IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9073867/"
+    },
+    {
+      "rank": 36,
+      "title": "The road to commercial success for neuromorphic technologies",
+      "year": "2025",
+      "citations": 104,
+      "authors": "DR Muir, S Sheik",
+      "venue": "Nature communications",
+      "scholar_id": "https://www.nature.com/articles/s41467-025-57352-1"
+    },
+    {
+      "rank": 37,
+      "title": "Conversion of artificial recurrent neural networks to spiking neural networks for low-power neuromorphic hardware",
+      "year": "2016",
+      "citations": 322,
+      "authors": "PU Diehl, G Zarrella, A Cassidy",
+      "venue": "2016 IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7738691/"
+    },
+    {
+      "rank": 38,
+      "title": "A systems view of a neuromorphic VLSI echolocation system",
+      "year": "2007",
+      "citations": 9,
+      "authors": "TK Horiuchi, M Cheely",
+      "venue": "2007 IEEE International Symposium \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4252707/"
+    },
+    {
+      "rank": 39,
+      "title": "Measuring Intelligence: a Neuromorphic Perspective",
+      "year": "2001",
+      "citations": 1,
+      "authors": "MA Jabri",
+      "venue": "NIST SPECIAL PUBLICATION SP",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=yAhRAAAAMAAJ&oi=fnd&pg=PA323&dq=%22telluride+neuromorphic%22&ots=3fWVNZe0e_&sig=WdeXEF8GWZ-XAaF0fVgk1jmqe-k"
+    },
+    {
+      "rank": 40,
+      "title": "Prosthesis grip force modulation using neuromorphic tactile sensing",
+      "year": "2017",
+      "citations": 18,
+      "authors": "L Osborn, H Nguyen, R Kaliki, N Thakor",
+      "venue": "Myoelectric Controls Symposium \u2026",
+      "scholar_id": "https://www.unb.ca/ibme/_assets/documents/past-docs/MEC17-papers/osborn-prosthesis-grip-force.pdf"
+    },
+    {
+      "rank": 41,
+      "title": "Neuromorphic engineering",
+      "year": "2015",
+      "citations": 22,
+      "authors": "G Indiveri",
+      "venue": "Springer Handbook of Computational Intelligence",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-662-43505-2_38"
+    },
+    {
+      "rank": 42,
+      "title": "Dynamic decisions",
+      "year": "2019",
+      "citations": 1,
+      "authors": "TM Shea",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/d1d37c932c8a2370e32a4a3514a49fe6/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 43,
+      "title": "Neuromorphic Electronics at BioCAS: A 20-year Legacy of Sparking Technology Revolutions",
+      "year": "2024",
+      "citations": 0,
+      "authors": "A Akwaboah",
+      "venue": "2024 IEEE Biomedical \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10798206/"
+    },
+    {
+      "rank": 44,
+      "title": "Power-Law Compression Expands the Dynamic Range of a Neuromorphic Echolocation System",
+      "year": "2018",
+      "citations": 3,
+      "authors": "C Wen, TK Horiuchi",
+      "venue": "2018 IEEE Biomedical Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8584680/"
+    },
+    {
+      "rank": 45,
+      "title": "Recurrent neural network control of a hybrid dynamical transfemoral prosthesis with EdgeDRNN accelerator",
+      "year": "2020",
+      "citations": 23,
+      "authors": "C Gao, R Gehlhar, AD Ames, SC Liu",
+      "venue": "\u2026 on Robotics and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9196984/"
+    },
+    {
+      "rank": 46,
+      "title": "A neuromorphic VLSI model of grid cells in the echolocating bat",
+      "year": "2014",
+      "citations": 2,
+      "authors": "TK Horiuchi, TM Massoud",
+      "venue": "2014 IEEE Biomedical Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6981782/"
+    },
+    {
+      "rank": 47,
+      "title": "Online few-shot gesture learning on a neuromorphic processor",
+      "year": "2020",
+      "citations": 72,
+      "authors": "K Stewart, G Orchard, SB Shrestha",
+      "venue": "IEEE Journal on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9229141/"
+    },
+    {
+      "rank": 48,
+      "title": "Modeling Auditory Pathway for Feature Extraction, Binaural Processing and Top-Down Attention",
+      "year": "2006",
+      "citations": 0,
+      "authors": "SY Lee",
+      "venue": "Telluride Neuromorphic Engineering Workshop",
+      "scholar_id": "https://koasas.kaist.ac.kr/handle/10203/138946"
+    },
+    {
+      "rank": 49,
+      "title": "Reliable computation in noisy backgrounds using real-time neuromorphic hardware",
+      "year": "2007",
+      "citations": 6,
+      "authors": "HP Wang, E Chicca, G Indiveri",
+      "venue": "2007 IEEE Biomedical \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4463311/"
+    },
+    {
+      "rank": 50,
+      "title": "Artificial cognitive systems: From VLSI networks of spiking neurons to neuromorphic cognition",
+      "year": "2009",
+      "citations": 159,
+      "authors": "G Indiveri, E Chicca, RJ Douglas",
+      "venue": "Cognitive Computation",
+      "scholar_id": "https://link.springer.com/article/10.1007/s12559-008-9003-6"
+    },
+    {
+      "rank": 51,
+      "title": "Audio-visual Sensor Fusion for Robotic Source Localisation",
+      "year": "2008",
+      "citations": 1,
+      "authors": "VYS Chan",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 52,
+      "title": "Memory and information processing in neuromorphic systems",
+      "year": "2015",
+      "citations": 1405,
+      "authors": "G Indiveri, SC Liu",
+      "venue": "Proceedings of the IEEE",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7159144/"
+    },
+    {
+      "rank": 53,
+      "title": "A neuromorphic multi-chip model of a disparity selective complex cell",
+      "year": "2003",
+      "citations": 10,
+      "authors": "B Shi, E Tsang",
+      "venue": "Advances in Neural Information Processing \u2026",
+      "scholar_id": "https://proceedings.neurips.cc/paper/2003/hash/2f4fe03d77724a7217006e5d16728874-Abstract.html"
+    },
+    {
+      "rank": 54,
+      "title": "Deep canonical correlation analysis for decoding the auditory brain",
+      "year": "2020",
+      "citations": 25,
+      "authors": "JR Katthi, S Ganapathy, S Kothinti",
+      "venue": "2020 42nd Annual \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9176208/"
+    },
+    {
+      "rank": 55,
+      "title": "Neuromorphic intermediate representation: A unified instruction set for interoperable brain-inspired computing",
+      "year": "2024",
+      "citations": 118,
+      "authors": "JE Pedersen, S Abreu, M Jobst, G Lenz, V Fra",
+      "venue": "Nature \u2026",
+      "scholar_id": "https://www.nature.com/articles/s41467-024-52259-9"
+    },
+    {
+      "rank": 56,
+      "title": "Professional Activities",
+      "year": "2004",
+      "citations": 0,
+      "authors": "DH BALLARD",
+      "venue": "NA",
+      "scholar_id": "https://www.cs.utexas.edu/~dana/CVDB2.pdf"
+    },
+    {
+      "rank": 57,
+      "title": "Silicon neurons that compute",
+      "year": "2012",
+      "citations": 118,
+      "authors": "S Choudhary, S Sloan, S Fok, A Neckar",
+      "venue": "\u2026 conference on artificial \u2026",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-642-33269-2_16"
+    },
+    {
+      "rank": 58,
+      "title": "Using a minimal action grammar for activity understanding in the real world",
+      "year": "2012",
+      "citations": 59,
+      "authors": "D Summers-Stay, CL Teo, Y Yang",
+      "venue": "2012 IEEE/RSJ \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6385483/"
+    },
+    {
+      "rank": 59,
+      "title": "Building brain-inspired computing",
+      "year": "2019",
+      "citations": 83,
+      "authors": "D Strukov, G Indiveri, J Grollier",
+      "venue": "Nature \u2026",
+      "scholar_id": "https://www.research-collection.ethz.ch/entities/publication/484e34fa-c1f9-40c3-925e-7144e35480fb"
+    },
+    {
+      "rank": 60,
+      "title": "Neuromorphs: Replaceable human organs of the future?",
+      "year": "2008",
+      "citations": 4,
+      "authors": "N Ekekwe",
+      "venue": "IEEE Potentials",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4430769/"
+    },
+    {
+      "rank": 61,
+      "title": "Deep multiway canonical correlation analysis for multi-subject EEG normalization",
+      "year": "2021",
+      "citations": 20,
+      "authors": "JR Katthi, S Ganapathy",
+      "venue": "ICASSP 2021-2021 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9414274/"
+    },
+    {
+      "rank": 62,
+      "title": "A Switched Capacitor Implementation of the Generalized Linear Integrate-and-fire Neuron.",
+      "year": "2009",
+      "citations": 61,
+      "authors": "FO Folowosele, AV Harrison, A Cassidy, AG Andreou",
+      "venue": "ISCAS",
+      "scholar_id": "https://www.researchgate.net/profile/Andre-Harrison/publication/221381734_A_Switched_Capacitor_Implementation_of_the_Generalized_Linear_Integrate-and-fire_Neuron/links/0fcfd51004fac5a239000000/A-Switched-Capacitor-Implementation-of-the-Generalized-Linear-Integrate-and-fire-Neuron.pdf"
+    },
+    {
+      "rank": 63,
+      "title": "Francesco Tenore",
+      "year": "NA",
+      "citations": 0,
+      "authors": "S Harshbarger",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 64,
+      "title": "Dynamical systems in spiking neuromorphic hardware",
+      "year": "2019",
+      "citations": 39,
+      "authors": "AR Voelker",
+      "venue": "NA",
+      "scholar_id": "https://uwspace.uwaterloo.ca/items/93e6f962-81cb-4606-b0c2-40ab113da4e3"
+    },
+    {
+      "rank": 65,
+      "title": "Spiking ratSLAM: Modeling Rat Hippocampus Place, Grid and Boarder Cells in Spiking Neural Hardware",
+      "year": "NA",
+      "citations": 0,
+      "authors": "F Galluppi, J Conradt, T Stewart, C Eliasmith",
+      "venue": "NA",
+      "scholar_id": "https://www.academia.edu/download/30657971/Place_Cells.pdf"
+    },
+    {
+      "rank": 66,
+      "title": "ReRAM\u2010Based Neuromorphic Computing",
+      "year": "2016",
+      "citations": 43,
+      "authors": "G Indiveri, E Linn, S Ambrogio",
+      "venue": "Resistive Switching: From \u2026",
+      "scholar_id": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9783527680870.ch25"
+    },
+    {
+      "rank": 67,
+      "title": "The Tragedy of the Uncrossed Campus",
+      "year": "NA",
+      "citations": 0,
+      "authors": "WWI Take",
+      "venue": "NA",
+      "scholar_id": "https://magnus919.com/2026/05/the-tragedy-of-the-uncrossed-campus/"
+    },
+    {
+      "rank": 68,
+      "title": "Neural tracking: Closing the gap between neurophysiology and translational medicine",
+      "year": "2022",
+      "citations": 10,
+      "authors": "GM Di Liberto, J Hjortkjaer, N Mesgarani",
+      "venue": "Frontiers in Neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.872600/full"
+    },
+    {
+      "rank": 69,
+      "title": "Adaptive robot path planning using a spiking neuron algorithm with axonal delays",
+      "year": "2017",
+      "citations": 80,
+      "authors": "T Hwu, AY Wang, N Oros",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7827038/"
+    },
+    {
+      "rank": 70,
+      "title": "Hand-gesture recognition based on EMG and event-based camera sensor fusion: A benchmark in neuromorphic computing",
+      "year": "2020",
+      "citations": 248,
+      "authors": "E Ceolini, C Frenkel, SB Shrestha, G Taverni",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00637/full"
+    },
+    {
+      "rank": 71,
+      "title": "How to build a brain: A neural architecture for biological cognition",
+      "year": "2013",
+      "citations": 902,
+      "authors": "C Eliasmith",
+      "venue": "NA",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=BK0YRJPmuzgC&oi=fnd&pg=PP1&dq=%22telluride+neuromorphic%22&ots=VvdNV6ioyv&sig=Eoh8A-YLDvEdF4poc1iVFa3XcW4"
+    },
+    {
+      "rank": 72,
+      "title": "ON-OFF neuromorphic ISING machines using Fowler-Nordheim annealers",
+      "year": "2025",
+      "citations": 21,
+      "authors": "Z Chen, Z Xiao, M Akl, J Leugering, O Olajide",
+      "venue": "Nature \u2026",
+      "scholar_id": "https://www.nature.com/articles/s41467-025-58231-5"
+    },
+    {
+      "rank": 73,
+      "title": "Sensory feedback in a half-center oscillator model",
+      "year": "2007",
+      "citations": 44,
+      "authors": "MF Simoni, SP DeWeerth",
+      "venue": "IEEE Transactions on Biomedical \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4067167/"
+    },
+    {
+      "rank": 74,
+      "title": "Asynchronous event-based binocular stereo matching",
+      "year": "2011",
+      "citations": 227,
+      "authors": "P Rogister, R Benosman, SH Ieng",
+      "venue": "\u2026 on Neural Networks \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6112233/"
+    },
+    {
+      "rank": 75,
+      "title": "HiAER-spike software-hardware reconfigurable platform for event-driven neuromorphic computing at scale",
+      "year": "2026",
+      "citations": 0,
+      "authors": "G Frank, G Hota, K Wang, C Deng, K Arora",
+      "venue": "npj Unconventional \u2026",
+      "scholar_id": "https://www.nature.com/articles/s44335-026-00062-8"
+    },
+    {
+      "rank": 76,
+      "title": "Exploiting spike-based dynamics in a silicon cochlea for speaker identification",
+      "year": "2010",
+      "citations": 23,
+      "authors": "S Chakrabartty, SC Liu",
+      "venue": "Proceedings of 2010 IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537578/"
+    },
+    {
+      "rank": 77,
+      "title": "A Neuromorphic Multi-chip Model of a Disparity Selective Complex Cell",
+      "year": "NA",
+      "citations": 0,
+      "authors": "ETK Chau, B Shi",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 78,
+      "title": "Braille letter reading: A benchmark for spatio-temporal pattern recognition on neuromorphic hardware",
+      "year": "2022",
+      "citations": 81,
+      "authors": "SF M\u00fcller-Cleve, V Fra, L Khacef",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.951164/full"
+    },
+    {
+      "rank": 79,
+      "title": "The cerebellum chip: an analog VLSI implementation of a cerebellar model of classical conditioning",
+      "year": "2004",
+      "citations": 21,
+      "authors": "C Hofst\u00f6tter, M Gil, K Eng, G Indiveri",
+      "venue": "Advances in neural \u2026",
+      "scholar_id": "https://proceedings.neurips.cc/paper/2004/hash/220c77af02f8ad8561b150d93000ddff-Abstract.html"
+    },
+    {
+      "rank": 80,
+      "title": "Event-based vision for early prediction of manipulation actions",
+      "year": "2023",
+      "citations": 6,
+      "authors": "D Deniz, C Fermuller, E Ros",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2307.14332"
+    },
+    {
+      "rank": 81,
+      "title": "The role of neuromorphic principles in the future of biomedicine and healthcare",
+      "year": "2026",
+      "citations": 0,
+      "authors": "GM Hwang, JD Falcone, JD Monaco, CR Pinard",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2603.27716"
+    },
+    {
+      "rank": 82,
+      "title": "On the impact of language familiarity in talker change detection",
+      "year": "2020",
+      "citations": 1,
+      "authors": "N Sharma, V Krishnamohan",
+      "venue": "ICASSP 2020-2020 \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9054294/"
+    },
+    {
+      "rank": 83,
+      "title": "An asynchronous neuromorphic event-driven visual part-based shape tracking",
+      "year": "2015",
+      "citations": 83,
+      "authors": "DR Valeiras, X Lagorce, X Clady",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7063246/"
+    },
+    {
+      "rank": 84,
+      "title": "Finding a roadmap to achieve large neuromorphic hardware systems",
+      "year": "2013",
+      "citations": 529,
+      "authors": "J Hasler, B Marr",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2013.00118/full"
+    },
+    {
+      "rank": 85,
+      "title": "Asynchronous frameless event-based optical flow",
+      "year": "2012",
+      "citations": 331,
+      "authors": "R Benosman, SH Ieng, C Clercq, C Bartolozzi",
+      "venue": "Neural Networks",
+      "scholar_id": "https://www.sciencedirect.com/science/article/pii/S0893608011002930"
+    },
+    {
+      "rank": 86,
+      "title": "Speech and Language Processing Technical Committee Newsletter",
+      "year": "NA",
+      "citations": 0,
+      "authors": "JHL Hansen",
+      "venue": "NA",
+      "scholar_id": "https://signalprocessingsociety.org/sites/default/files/uploads/sltc_nl_archive/fall_2012.html"
+    },
+    {
+      "rank": 87,
+      "title": "A stochastic approach to STDP",
+      "year": "2016",
+      "citations": 19,
+      "authors": "R Wang, CS Thakur, TJ Hamilton",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7538989/"
+    },
+    {
+      "rank": 88,
+      "title": "A compact aVLSI conductance-based silicon neuron",
+      "year": "2015",
+      "citations": 21,
+      "authors": "R Wang, CS Thakur, TJ Hamilton",
+      "venue": "\u2026 circuits and systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7348396/"
+    },
+    {
+      "rank": 89,
+      "title": "Computing spike-based convolutions on GPUs",
+      "year": "2009",
+      "citations": 31,
+      "authors": "JM Nageswaran, N Dutt, Y Wang",
+      "venue": "\u2026 Symposium on Circuits \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5118157/"
+    },
+    {
+      "rank": 90,
+      "title": "Visual tracking using neuromorphic asynchronous event-based cameras",
+      "year": "2015",
+      "citations": 97,
+      "authors": "Z Ni, SH Ieng, C Posch, S R\u00e9gnier",
+      "venue": "Neural computation",
+      "scholar_id": "https://direct.mit.edu/neco/article-abstract/27/4/925/8061"
+    },
+    {
+      "rank": 91,
+      "title": "Real-time event-driven spiking neural network object recognition on the SpiNNaker platform",
+      "year": "2015",
+      "citations": 33,
+      "authors": "G Orchard, X Lagorce, C Posch",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7169171/"
+    },
+    {
+      "rank": 92,
+      "title": "Serendipitous offline learning in a neuromorphic robot",
+      "year": "2016",
+      "citations": 24,
+      "authors": "TC Stewart, A Kleinhans, A Mundy",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2016.00001/full"
+    },
+    {
+      "rank": 93,
+      "title": "Large-scale field-programmable arrays",
+      "year": "NA",
+      "citations": 0,
+      "authors": "CPU Datapath",
+      "venue": "Memory",
+      "scholar_id": "https://www.sunnybains.com/wp-content/uploads/2018/07/NME2-1.pdf"
+    },
+    {
+      "rank": 94,
+      "title": "Bio-inspired optical flow vision sensors for visual guidance of autonomous robots",
+      "year": "2012",
+      "citations": 6,
+      "authors": "R M\u00f6ckel",
+      "venue": "NA",
+      "scholar_id": "https://www.research-collection.ethz.ch/bitstreams/8740ec11-6808-4267-bce1-b20c86c91720/download"
+    },
+    {
+      "rank": 95,
+      "title": "Neuromorphic engineering needs closed-loop benchmarks",
+      "year": "2022",
+      "citations": 19,
+      "authors": "MB Milde, S Afshar, Y Xu, A Marcireau",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.813555/full"
+    },
+    {
+      "rank": 96,
+      "title": "WaLiN-GUI: a graphical and auditory tool for neuron-based encoding",
+      "year": "2023",
+      "citations": 1,
+      "authors": "SF M\u00fcller-Cleve, FM Quintana, V Fra",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2310.16983"
+    },
+    {
+      "rank": 97,
+      "title": "AER auditory filtering and CPG for robot control",
+      "year": "2007",
+      "citations": 24,
+      "authors": "F G\u00f3mez-Rodr\u00edguez",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4252858/"
+    },
+    {
+      "rank": 98,
+      "title": "Spike-based VLSI modeling of the ILD system in the echolocating bat",
+      "year": "2001",
+      "citations": 36,
+      "authors": "T Horiuchi, K Hynna",
+      "venue": "Neural Networks",
+      "scholar_id": "https://www.sciencedirect.com/science/article/pii/S0893608001000661"
+    },
+    {
+      "rank": 99,
+      "title": "Ddd20 end-to-end event camera driving dataset: Fusing frames and events with deep learning for improved steering prediction",
+      "year": "2020",
+      "citations": 142,
+      "authors": "Y Hu, J Binas, D Neil, SC Liu",
+      "venue": "2020 IEEE 23rd \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9294515/"
+    },
+    {
+      "rank": 100,
+      "title": "Word2vec word similarities on IBM's TrueNorth neurosynaptic system",
+      "year": "2018",
+      "citations": 6,
+      "authors": "DR Mendat, AS Cassidy, G Zarrella",
+      "venue": "2018 IEEE Biomedical \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8584807/"
+    },
+    {
+      "rank": 101,
+      "title": "Event-based eye tracking. ais 2024 challenge survey",
+      "year": "2024",
+      "citations": 51,
+      "authors": "Z Wang, C Gao, Z Wu, MV Conde",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://openaccess.thecvf.com/content/CVPR2024W/AI4Streaming/html/Wang_Event-Based_Eye_Tracking._AIS_2024_Challenge_Survey_CVPRW_2024_paper.html"
+    },
+    {
+      "rank": 102,
+      "title": "Event-driven stereo vision with orientation filters",
+      "year": "2014",
+      "citations": 12,
+      "authors": "LA Camu\u00f1as-Mesa",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6865114/"
+    },
+    {
+      "rank": 103,
+      "title": "Review of spike-based neuromorphic computing for brain-inspired vision: biology, algorithms, and hardware",
+      "year": "2022",
+      "citations": 38,
+      "authors": "H Hendy, C Merkel",
+      "venue": "Journal of Electronic Imaging",
+      "scholar_id": "https://www.spiedigitallibrary.org/journals/journal-of-electronic-imaging/volume-31/issue-1/010901/Review-of-spike-based-neuromorphic-computing-for-brain-inspired-vision/10.1117/1.JEI.31.1.010901.short"
+    },
+    {
+      "rank": 104,
+      "title": "Higher-order neuromorphic Ising machines\u2014autoencoders and Fowler-Nordheim annealers are all you need for scalability",
+      "year": "2026",
+      "citations": 2,
+      "authors": "F Ahsan, S Maiti, Z Chen, J Kaiser, A Nandi",
+      "venue": "Nature \u2026",
+      "scholar_id": "https://www.nature.com/articles/s41467-026-71937-4"
+    },
+    {
+      "rank": 105,
+      "title": "The use of spike-based representations for hardware audition systems",
+      "year": "2010",
+      "citations": 19,
+      "authors": "SC Liu, N Mesgarani, J Harris",
+      "venue": "Proceedings of 2010 \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537588/"
+    },
+    {
+      "rank": 106,
+      "title": "Sensing Temporal Codes and Probing System Responses with Spikes: An Active Pixel Approach",
+      "year": "2025",
+      "citations": 0,
+      "authors": "A Akwaboah, J Leugering, L Phillips",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/11043625/"
+    },
+    {
+      "rank": 107,
+      "title": "Meta-learning spiking neural networks with surrogate gradient descent",
+      "year": "2022",
+      "citations": 52,
+      "authors": "KM Stewart, EO Neftci",
+      "venue": "Neuromorphic Computing and \u2026",
+      "scholar_id": "https://iopscience.iop.org/article/10.1088/2634-4386/ac8828/meta"
+    },
+    {
+      "rank": 108,
+      "title": "A neuromorphic VLSI model of bat interaural level difference processing for azimuthal echolocation",
+      "year": "2007",
+      "citations": 63,
+      "authors": "RZ Shi, TK Horiuchi",
+      "venue": "\u2026 Transactions on Circuits and Systems I \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4061028/"
+    },
+    {
+      "rank": 109,
+      "title": "Neuromorphic electronic circuits for building autonomous cognitive systems",
+      "year": "2014",
+      "citations": 718,
+      "authors": "E Chicca, F Stefanini, C Bartolozzi",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6809149/"
+    },
+    {
+      "rank": 110,
+      "title": "A CMOS switched capacitor implementation of the Mihalas-Niebur neuron",
+      "year": "2009",
+      "citations": 44,
+      "authors": "F Folowosele, R Etienne-Cummings",
+      "venue": "\u2026 Circuits and Systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5372072/"
+    },
+    {
+      "rank": 111,
+      "title": "SHF: Small: Bio-inspired ultra-broadband RF scene analysis",
+      "year": "2015",
+      "citations": 0,
+      "authors": "S Mandal",
+      "venue": "NSF Award Number 1525162. Directorate for \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2015nsf....1525162M/abstract"
+    },
+    {
+      "rank": 112,
+      "title": "A serial communication infrastructure for multi-chip address event systems",
+      "year": "2008",
+      "citations": 76,
+      "authors": "DB Fasnacht, AM Whatley",
+      "venue": "2008 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4541501/"
+    },
+    {
+      "rank": 113,
+      "title": "Frequency Analysis of a 64x64 pixel Retinomorphic System with AER output to estimate the limits to apply onto specific mechanical environment",
+      "year": "2011",
+      "citations": 2,
+      "authors": "F Perez-Pe\u00f1a, A Morgado-Estevez",
+      "venue": "\u2026 Work-Conference on \u2026",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-642-21501-8_19"
+    },
+    {
+      "rank": 114,
+      "title": "A preference for phase-based disparity in a neuromorphic implementation of the binocular energy model",
+      "year": "2004",
+      "citations": 14,
+      "authors": "EKC Tsang, BE Shi",
+      "venue": "Neural computation",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6790320/"
+    },
+    {
+      "rank": 115,
+      "title": "Beyond address-event communication: dynamically-reconfigurable spiking neural systems",
+      "year": "NA",
+      "citations": 0,
+      "authors": "M Tilden, WW Toys",
+      "venue": "NA",
+      "scholar_id": "https://www.academia.edu/download/45761563/Unsupervised_learning_and_control_provid20160518-13292-p2ok3t.pdf"
+    },
+    {
+      "rank": 116,
+      "title": "The Cerebellum Chip: an Analog VLSI Implementation of a Cerebellar Model of Classical Conditioning",
+      "year": "2005",
+      "citations": 0,
+      "authors": "K Eng",
+      "venue": "NA",
+      "scholar_id": "https://www.academia.edu/download/54087615/2703-the-cerebellum-chip-an-analog-vlsi-implementation-of-a-cerebellar-model-of-classical-conditioning.pdf"
+    },
+    {
+      "rank": 117,
+      "title": "Transistor analogs of emergent iono\u2010neuronal dynamics",
+      "year": "2008",
+      "citations": 50,
+      "authors": "G Rachmuth, CS Poon",
+      "venue": "HFSP journal",
+      "scholar_id": "https://www.tandfonline.com/doi/abs/10.2976/1.2905393"
+    },
+    {
+      "rank": 118,
+      "title": "A neuromorphic implementation of multiple spike-timing synaptic plasticity rules for large-scale neural networks",
+      "year": "2015",
+      "citations": 47,
+      "authors": "RM Wang, TJ Hamilton, JC Tapson",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2015.00180/full"
+    },
+    {
+      "rank": 119,
+      "title": "Analog VLSI: circuits and principles",
+      "year": "2002",
+      "citations": 397,
+      "authors": "SC Liu",
+      "venue": "NA",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=ewqb4aurZtMC&oi=fnd&pg=PP15&dq=%22telluride+neuromorphic%22&ots=UlLx2Rp5Kv&sig=o14dcvcohzeJ52PJXDXSr_c_UrY"
+    },
+    {
+      "rank": 120,
+      "title": "A 240\u00d7 180 130 db 3 \u00b5s latency global shutter spatiotemporal vision sensor",
+      "year": "2014",
+      "citations": 1573,
+      "authors": "C Brandli, R Berner, M Yang, SC Liu",
+      "venue": "IEEE Journal of Solid \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6889103/"
+    },
+    {
+      "rank": 121,
+      "title": "Neural Systems and Applications Technical Committee Annual Report",
+      "year": "NA",
+      "citations": 0,
+      "authors": "P Abshire",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 122,
+      "title": "Retinomorphic event-based vision sensors: bioinspired cameras with spiking output",
+      "year": "2014",
+      "citations": 669,
+      "authors": "C Posch, T Serrano-Gotarredona",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6887319/"
+    },
+    {
+      "rank": 123,
+      "title": "On-chip error-triggered learning of multi-layer memristive spiking neural networks",
+      "year": "2020",
+      "citations": 44,
+      "authors": "M Payvand, ME Fouda, F Kurdahi",
+      "venue": "IEEE Journal on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9268117/"
+    },
+    {
+      "rank": 124,
+      "title": "Spiking optical flow for event-based sensors using ibm's truenorth neurosynaptic system",
+      "year": "2018",
+      "citations": 129,
+      "authors": "G Haessig, A Cassidy, R Alvarez",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8388703/"
+    },
+    {
+      "rank": 125,
+      "title": "Multi-task implementation for image reconstruction of an AER communication",
+      "year": "2007",
+      "citations": 0,
+      "authors": "C Luj\u00e1n-Martinez, A Linares-Barranco",
+      "venue": "\u2026 Work-Conference on \u2026",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-540-73007-1_86"
+    },
+    {
+      "rank": 126,
+      "title": "AER EAR: A matched silicon cochlea pair with address event representation interface",
+      "year": "2005",
+      "citations": 66,
+      "authors": "A Van Schaik, SC Liu",
+      "venue": "2005 IEEE International Symposium on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1465560/"
+    },
+    {
+      "rank": 127,
+      "title": "Human vs. computer slot car racing using an event and frame-based DAVIS vision sensor",
+      "year": "2015",
+      "citations": 23,
+      "authors": "T Delbruck, M Pfeiffer, R Juston",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7169170/"
+    },
+    {
+      "rank": 128,
+      "title": "Hardware implementation of deep network accelerators towards healthcare and biomedical applications",
+      "year": "2020",
+      "citations": 286,
+      "authors": "MR Azghadi, C Lammie, JK Eshraghian",
+      "venue": "\u2026 Circuits and Systems",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9250613/"
+    },
+    {
+      "rank": 129,
+      "title": "Event-based visual flow",
+      "year": "2013",
+      "citations": 593,
+      "authors": "R Benosman, C Clercq, X Lagorce",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6589170/"
+    },
+    {
+      "rank": 130,
+      "title": "A current-mode implementation of a nearest neighbor STDP synapse",
+      "year": "2023",
+      "citations": 2,
+      "authors": "A Akwaboah",
+      "venue": "2023 21st IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10198113/"
+    },
+    {
+      "rank": 131,
+      "title": "An efficient SpiNNaker implementation of the neural engineering framework",
+      "year": "2015",
+      "citations": 63,
+      "authors": "A Mundy, J Knight, TC Stewart",
+      "venue": "2015 International Joint \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7280390/"
+    },
+    {
+      "rank": 132,
+      "title": "CURRICULUM VITAE MATTHIAS OSTER",
+      "year": "NA",
+      "citations": 0,
+      "authors": "A Linares-Barranco",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 133,
+      "title": "Neuromorophic vision sensing and processing",
+      "year": "2016",
+      "citations": 92,
+      "authors": "T Delbruck",
+      "venue": "2016 46Th european solid-state device research \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7599576/"
+    },
+    {
+      "rank": 134,
+      "title": "Real-time gesture interface based on event-driven processing from stereo silicon retinas",
+      "year": "2014",
+      "citations": 103,
+      "authors": "JH Lee, T Delbruck, M Pfeiffer, PKJ Park",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6774446/"
+    },
+    {
+      "rank": 135,
+      "title": "A Silicon Central Pattern Generator Controls Locomotion in Vivo",
+      "year": "2008",
+      "citations": 82,
+      "authors": "RJ Vogelstein, FVG Tenore",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4660348/"
+    },
+    {
+      "rank": 136,
+      "title": "Incorporating large-scale FPAAs in analog design courses",
+      "year": "2007",
+      "citations": 4,
+      "authors": "CM Twigg, PE Hasler",
+      "venue": "2007 IEEE International Conference on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4231501/"
+    },
+    {
+      "rank": 137,
+      "title": "Event data downscaling for embedded computer vision",
+      "year": "2022",
+      "citations": 19,
+      "authors": "A Gruel, J Martinet, T Serrano-Gotarredona",
+      "venue": "17th International Joint \u2026",
+      "scholar_id": "https://hal.science/hal-03814075/"
+    },
+    {
+      "rank": 138,
+      "title": "Engineering intelligent electronic systems based on computational neuroscience [scanning the issue]",
+      "year": "2014",
+      "citations": 25,
+      "authors": "MD McDonnell, K Boahen, A Ijspeert",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6807551/"
+    },
+    {
+      "rank": 139,
+      "title": "Robotic goalie with 3 ms reaction time at 4% CPU load using event-based dynamic vision sensor",
+      "year": "2013",
+      "citations": 280,
+      "authors": "T Delbruck, M Lang",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2013.00223/full"
+    },
+    {
+      "rank": 140,
+      "title": "Event-based Vision for Early Prediction of Manipulation Actions",
+      "year": "2023",
+      "citations": 0,
+      "authors": "JD D\u00e9niz Cerpa, C Ferm\u00fcller, E Ros Vidal",
+      "venue": "NA",
+      "scholar_id": "https://digibug.ugr.es/handle/10481/111859"
+    },
+    {
+      "rank": 141,
+      "title": "Synthesizing cognition in neuromorphic electronic systems",
+      "year": "2013",
+      "citations": 219,
+      "authors": "E Neftci, J Binas, U Rutishauser, E Chicca",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://www.pnas.org/doi/abs/10.1073/pnas.1212083110"
+    },
+    {
+      "rank": 142,
+      "title": "Asynchronous visual event-based time-to-contact",
+      "year": "2014",
+      "citations": 75,
+      "authors": "X Clady, C Clercq, SH Ieng, F Houseini",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00009/full"
+    },
+    {
+      "rank": 143,
+      "title": "Design of micropower microphone and speech detector circuits",
+      "year": "2008",
+      "citations": 4,
+      "authors": "T Koch",
+      "venue": "Masters, D-ITET, ETH, Zurich",
+      "scholar_id": null
+    },
+    {
+      "rank": 144,
+      "title": "WiN-GUI: A graphical tool for neuron-based encoding",
+      "year": "2024",
+      "citations": 3,
+      "authors": "SF M\u00fcller-Cleve, FM Quintana, V Fra, PL Galindo",
+      "venue": "SoftwareX",
+      "scholar_id": "https://www.sciencedirect.com/science/article/pii/S2352711024001304"
+    },
+    {
+      "rank": 145,
+      "title": "Improved contrast sensitivity DVS and its application to event-driven stereo vision",
+      "year": "2013",
+      "citations": 11,
+      "authors": "T Serrano-Gotarredona, J Park",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6572367/"
+    },
+    {
+      "rank": 146,
+      "title": "Neurorobotics Primer",
+      "year": "2008",
+      "citations": 4,
+      "authors": "MA Lewis, TJ Klein",
+      "venue": "The Path to Autonomous Robots: Essays in Honor of \u2026",
+      "scholar_id": "https://link.springer.com/content/pdf/10.1007/978-0-387-85774-9_7.pdf"
+    },
+    {
+      "rank": 147,
+      "title": "Event-driven stereo visual tracking algorithm to solve object occlusion",
+      "year": "2017",
+      "citations": 74,
+      "authors": "LA Camu\u00f1as-Mesa",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8088365/"
+    },
+    {
+      "rank": 148,
+      "title": "Computational Audition Workshop",
+      "year": "2013",
+      "citations": 0,
+      "authors": "DP Ellis",
+      "venue": "NSF Award Number 1332234. Directorate for \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2013nsf....1332234E/abstract"
+    },
+    {
+      "rank": 149,
+      "title": "When Routers, Switches and Interconnects Compute: A processing-in-interconnect Paradigm for Scalable Neuromorphic AI",
+      "year": "2025",
+      "citations": 0,
+      "authors": "M Srivatsav, C Bhattacharyya, S Chakrabartty",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2508.19548"
+    },
+    {
+      "rank": 150,
+      "title": "Tactile Feedback for Object Discrimination",
+      "year": "NA",
+      "citations": 0,
+      "authors": "L Osborn, J Wright, J Tapson, R Kaliki, N Thakor",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 151,
+      "title": "WHISPER: Wirelessly synchronized distributed audio sensor platform",
+      "year": "2017",
+      "citations": 15,
+      "authors": "I Kiselev, E Ceolini, D Wong",
+      "venue": "2017 IEEE 42nd \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8110202/"
+    },
+    {
+      "rank": 152,
+      "title": "Computational mechanisms of language understanding and use in the brain and behaviour",
+      "year": "2020",
+      "citations": 1,
+      "authors": "I Kajic",
+      "venue": "NA",
+      "scholar_id": "https://uwspace.uwaterloo.ca/items/df682755-a416-4f6a-a998-8fe19ad5ff66"
+    },
+    {
+      "rank": 153,
+      "title": "Synergistic methods for using language in robotics",
+      "year": "2012",
+      "citations": 1,
+      "authors": "CL Teo, Y Yang, C Ferm\u00fcller, Y Aloimonos",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://dl.acm.org/doi/abs/10.1145/2393091.2393109"
+    },
+    {
+      "rank": 154,
+      "title": "Event-based backpropagation on the neuromorphic platform SpiNNaker2",
+      "year": "2025",
+      "citations": 5,
+      "authors": "G B\u00e9na, T Wunderlich, M Akl",
+      "venue": "2025 Neuro Inspired \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/11065716/"
+    },
+    {
+      "rank": 155,
+      "title": "TickTockTokens: a minimal building block for event-driven systems",
+      "year": "2024",
+      "citations": 0,
+      "authors": "J Leugering",
+      "venue": "2024 Neuro Inspired Computational Elements \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10549408/"
+    },
+    {
+      "rank": 156,
+      "title": "Neuromorphic VLSI designs for spike timing and rate-based synaptic plasticity with application in pattern classification",
+      "year": "2014",
+      "citations": 2,
+      "authors": "MR Azghadi",
+      "venue": "He Univ. Adel. Austalia",
+      "scholar_id": "https://www.researchgate.net/profile/Mostafa-Rahimi-Azghadi/publication/312125853_Neuromorphic_VLSI_designs_for_spike_timing_and_rate-based_synaptic_plasticity_with_application_in_pattern_classification/links/5870913108ae8fce491df6d9/Neuromorphic-VLSI-designs-for-spike-timing-and-rate-based-synaptic-plasticity-with-application-in-pattern-classification.pdf"
+    },
+    {
+      "rank": 157,
+      "title": "Poker-DVS and MNIST-DVS. Their history, how they were made, and other details",
+      "year": "2015",
+      "citations": 225,
+      "authors": "T Serrano-Gotarredona",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2015.00481/full"
+    },
+    {
+      "rank": 158,
+      "title": "Visual Gait Modification 1st Year Technical Report",
+      "year": "1999",
+      "citations": 0,
+      "authors": "AM Lewis, R Etienne-cummings",
+      "venue": "NA",
+      "scholar_id": "https://apps.dtic.mil/sti/html/tr/ADA367555/"
+    },
+    {
+      "rank": 159,
+      "title": "Fun with asynchronous vision sensors and processing",
+      "year": "2012",
+      "citations": 10,
+      "authors": "T Delbruck",
+      "venue": "European Conference on Computer Vision",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-642-33863-2_52"
+    },
+    {
+      "rank": 160,
+      "title": "Truenorth ecosystem for brain-inspired computing: scalable systems, software, and applications",
+      "year": "2016",
+      "citations": 128,
+      "authors": "J Sawada, F Akopyan, AS Cassidy",
+      "venue": "SC'16: Proceedings \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/document/7877010/"
+    },
+    {
+      "rank": 161,
+      "title": "Opportunities in Computing",
+      "year": "2020",
+      "citations": 0,
+      "authors": "J Hasler",
+      "venue": "Women in Microelectronics",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=EsDxDwAAQBAJ&oi=fnd&pg=PA159&dq=%22telluride+neuromorphic%22&ots=5yqE0147bU&sig=F0dEJjPZtd_oHPvv5jeYJoeEzmk"
+    },
+    {
+      "rank": 162,
+      "title": "A log-domain implementation of the Izhikevich neuron model",
+      "year": "2010",
+      "citations": 89,
+      "authors": "A Van Schaik, C Jin, A McEwan",
+      "venue": "Proceedings of 2010 \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537564/"
+    },
+    {
+      "rank": 163,
+      "title": "A new compact analog VLSI model for spike timing dependent plasticity",
+      "year": "2013",
+      "citations": 9,
+      "authors": "MR Azghadi, S Al-Sarawi, N Iannella",
+      "venue": "2013 IFIP/IEEE 21st \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6673236/"
+    },
+    {
+      "rank": 164,
+      "title": "Binocular disparity calculation on a massively-parallel analog vision processor",
+      "year": "2010",
+      "citations": 6,
+      "authors": "S Mandai, B Shi, P Dudek",
+      "venue": "2010 12th International Workshop \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5430282/"
+    },
+    {
+      "rank": 165,
+      "title": "Conversion of Artificial Recurrent Neural Networks to Spiking Neural Networks for Low",
+      "year": "2016",
+      "citations": 0,
+      "authors": "PU Diehl, G Zarrella, A Cassidy",
+      "venue": "2016 IEEE INTERNATIONAL \u2026",
+      "scholar_id": "https://scholar.archive.org/work/xp52dicuarhwdiigaoy5fxpfaa/access/wayback/https://escholarship.org/content/qt13q1461t/qt13q1461t.pdf?t=o949mw"
+    },
+    {
+      "rank": 166,
+      "title": "The feeling of color: A haptic feedback device for the visually disabled",
+      "year": "2008",
+      "citations": 18,
+      "authors": "J Tapson, J Diaz, D Sander, N Gurari",
+      "venue": "\u2026 Circuits and systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4696954/"
+    },
+    {
+      "rank": 167,
+      "title": "A senior-level analog ic design course built on open-source technologies",
+      "year": "2022",
+      "citations": 3,
+      "authors": "J Hasler",
+      "venue": "Proceedings of the Great Lakes Symposium on VLSI \u2026",
+      "scholar_id": "https://dl.acm.org/doi/abs/10.1145/3526241.3530334"
+    },
+    {
+      "rank": 168,
+      "title": "Embedding Multi-Task Address-Event-Representation Computation",
+      "year": "2009",
+      "citations": 0,
+      "authors": "C Luj\u00e1n-Mart\u00ednez, A Linares-Barranco",
+      "venue": "Intelligent Technical \u2026",
+      "scholar_id": "https://link.springer.com/content/pdf/10.1007/978-1-4020-9823-9.pdf#page=41"
+    },
+    {
+      "rank": 169,
+      "title": "A cell impedance sensor based on a silicon cochlea",
+      "year": "2009",
+      "citations": 11,
+      "authors": "TJ Hamilton, NM Nelson, D Sander",
+      "venue": "2009 IEEE Biomedical \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5372071/"
+    },
+    {
+      "rank": 170,
+      "title": "NeuroAI and Beyond",
+      "year": "2026",
+      "citations": 2,
+      "authors": "JM Fellous, G Cauwenberghs, C Ferm\u00fcller",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2601.19955"
+    },
+    {
+      "rank": 171,
+      "title": "Training spiking neural networks using lessons from deep learning",
+      "year": "2023",
+      "citations": 1392,
+      "authors": "JK Eshraghian, M Ward, EO Neftci",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10242251/"
+    },
+    {
+      "rank": 172,
+      "title": "Robustness of spiking deep belief networks to noise and reduced bit precision of neuro-inspired hardware platforms",
+      "year": "2015",
+      "citations": 155,
+      "authors": "E Stromatias, D Neil, M Pfeiffer, F Galluppi",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2015.00222/full"
+    },
+    {
+      "rank": 173,
+      "title": "A Creative Path Towards Becoming Female Engineer Enabling the Next Opportunities in Computing",
+      "year": "2020",
+      "citations": 0,
+      "authors": "J Hasler",
+      "venue": "Women in Microelectronics",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-030-46377-9_11"
+    },
+    {
+      "rank": 174,
+      "title": "The spinnaker project",
+      "year": "2014",
+      "citations": 1978,
+      "authors": "SB Furber, F Galluppi, S Temple",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6750072/"
+    },
+    {
+      "rank": 175,
+      "title": "A VLSI-based model of azimuthal echolocation in the big brown bat",
+      "year": "2001",
+      "citations": 13,
+      "authors": "T Horiuchi, KM Hynna",
+      "venue": "Autonomous Robots",
+      "scholar_id": "https://link.springer.com/article/10.1023/A:1012486906587"
+    },
+    {
+      "rank": 176,
+      "title": "Periodicity detection and localization using spike timing from the AER EAR",
+      "year": "2009",
+      "citations": 15,
+      "authors": "T Yu, A Schwartz, J Harris, M Slaney",
+      "venue": "2009 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5117697/"
+    },
+    {
+      "rank": 177,
+      "title": "2d high speed force feedback teleoperation of optical tweezers",
+      "year": "2013",
+      "citations": 18,
+      "authors": "Z Ni, C Pacoret, R Benosman",
+      "venue": "2013 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6630799/"
+    },
+    {
+      "rank": 178,
+      "title": "A neuromorphic approach to tactile perception",
+      "year": "2016",
+      "citations": 3,
+      "authors": "LW Wei",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/a522b339236319df7be084f15a1fe8ee/1?pq-origsite=gscholar&cbl=2026366"
+    },
+    {
+      "rank": 179,
+      "title": "High-voltage power cables plug into the future",
+      "year": "2008",
+      "citations": 23,
+      "authors": "IA Metwally",
+      "venue": "IEEE Potentials",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4430771/"
+    },
+    {
+      "rank": 180,
+      "title": "A log-domain implementation of the Mihalas-Niebur neuron model",
+      "year": "2010",
+      "citations": 52,
+      "authors": "A Van Schaik, C Jin, A McEwan",
+      "venue": "Proceedings of 2010 \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537563/"
+    },
+    {
+      "rank": 181,
+      "title": "The time machine: A novel spike-based computation architecture",
+      "year": "2011",
+      "citations": 4,
+      "authors": "V Garg, R Shekhar, JG Harris",
+      "venue": "2011 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5937658/"
+    },
+    {
+      "rank": 182,
+      "title": "Interfacing real-time spiking I/O with the SpiNNaker neuromimetic architecture",
+      "year": "2010",
+      "citations": 25,
+      "authors": "S Davies, C Patterson, F Galluppi, A Rast",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://www.academia.edu/download/45560630/Interfacing_Real-Time_Spiking_IO_with_th20160511-77609-ipyx3s.pdf"
+    },
+    {
+      "rank": 183,
+      "title": "Breaking the millisecond barrier on SpiNNaker: implementing asynchronous event-based plastic models with microsecond resolution",
+      "year": "2015",
+      "citations": 37,
+      "authors": "X Lagorce, E Stromatias, F Galluppi, LA Plana",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2015.00206/full"
+    },
+    {
+      "rank": 184,
+      "title": "Compact floating-gate learning array with STDP",
+      "year": "2009",
+      "citations": 19,
+      "authors": "M Pankaala, M Laiho, P Hasler",
+      "venue": "2009 International Joint \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5178879/"
+    },
+    {
+      "rank": 185,
+      "title": "Event-driven proto-object based saliency in 3D space to attract a robot's attention",
+      "year": "2022",
+      "citations": 21,
+      "authors": "S Ghosh, G D'Angelo, A Glover, M Iacono, E Niebur",
+      "venue": "Scientific reports",
+      "scholar_id": "https://www.nature.com/articles/s41598-022-11723-6"
+    },
+    {
+      "rank": 186,
+      "title": "Asynchronous Binaural Spatial Audition Sensor With 2644 Channel Output",
+      "year": "2013",
+      "citations": 177,
+      "authors": "SC Liu, A Van Schaik, BA Minch",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6658899/"
+    },
+    {
+      "rank": 187,
+      "title": "Energy-efficient Event-based Vision Sensors and Compute-In-Memory Architectures for Neuromorphic and Machine Learning Applications",
+      "year": "2020",
+      "citations": 0,
+      "authors": "R Chinnakonda Kubendran",
+      "venue": "NA",
+      "scholar_id": "https://escholarship.org/uc/item/45m225sr"
+    },
+    {
+      "rank": 188,
+      "title": "Hots: a hierarchy of event-based time-surfaces for pattern recognition",
+      "year": "2016",
+      "citations": 857,
+      "authors": "X Lagorce, G Orchard, F Galluppi",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7508476/"
+    },
+    {
+      "rank": 189,
+      "title": "CRCNS Research Proposal: Collaborative Research: New dimensions of visual cortical organization",
+      "year": "2018",
+      "citations": 0,
+      "authors": "MP Stryker",
+      "venue": "NSF Award Number 1822598. Directorate for \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2018nsf....1822598S/abstract"
+    },
+    {
+      "rank": 190,
+      "title": "1 kHz 2D Visual Motion Sensor Using 2020 Silicon Retina Optical Sensor and DSP Microcontroller",
+      "year": "2015",
+      "citations": 12,
+      "authors": "SC Liu, MH Yang, A Steiner, R M\u00f6ckel",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7086345/"
+    },
+    {
+      "rank": 191,
+      "title": "Spike processing on an embedded multi-task computer: Image reconstruction",
+      "year": "2007",
+      "citations": 5,
+      "authors": "C Lujan-Martinez, A Linares-Barranco",
+      "venue": "2007 Fifth Workshop \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4408507/"
+    },
+    {
+      "rank": 192,
+      "title": "Energy-efficient programable analog computing: Analog computing in a standard cmos process",
+      "year": "2024",
+      "citations": 11,
+      "authors": "J Hasler",
+      "venue": "IEEE Solid-State Circuits Magazine",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10752792/"
+    },
+    {
+      "rank": 193,
+      "title": "Synaptic rewiring in neuromorphic VLSI for topographic map formation",
+      "year": "2009",
+      "citations": 9,
+      "authors": "SA Bamford",
+      "venue": "NA",
+      "scholar_id": "https://era.ed.ac.uk/bitstream/handle/1842/3997/Bamford2009.pdf?sequence=1"
+    },
+    {
+      "rank": 194,
+      "title": "CRCNS Research Proposal: Collaborative Research: New Dimensions of Visual Cortical Organization",
+      "year": "2018",
+      "citations": 0,
+      "authors": "S Zucker",
+      "venue": "NSF Award Number 1822650. Directorate for \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2018nsf....1822650Z/abstract"
+    },
+    {
+      "rank": 195,
+      "title": "Self-biasing low power adaptive photoreceptor",
+      "year": "2004",
+      "citations": 35,
+      "authors": "T Delbruck, D Oberhoff",
+      "venue": "\u2026 on Circuits and Systems (IEEE Cat \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1329136/"
+    },
+    {
+      "rank": 196,
+      "title": "Response to the HBP Competitive Call for additional beneficiaries",
+      "year": "NA",
+      "citations": 0,
+      "authors": "NEA that Learn",
+      "venue": "NA",
+      "scholar_id": "https://www.cwa.mdx.ac.uk/chris/talks/mdx1013hbp/ProposalPartB.pdf"
+    },
+    {
+      "rank": 197,
+      "title": "A dynamic vision sensor with 1% temporal contrast sensitivity and in-pixel asynchronous delta modulator for event encoding",
+      "year": "2015",
+      "citations": 162,
+      "authors": "M Yang, SC Liu, T Delbruck",
+      "venue": "IEEE Journal of Solid-State \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7128412/"
+    },
+    {
+      "rank": 198,
+      "title": "A 1-change-in-4 delay-insensitive interchip link",
+      "year": "2010",
+      "citations": 9,
+      "authors": "A Chandrasekaran, K Boahen",
+      "venue": "Proceedings of 2010 IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537933/"
+    },
+    {
+      "rank": 199,
+      "title": "Status of the Operator: Biologically Inspired Computing as Both a Weapon and an Effector of Laws of War Compliance",
+      "year": "2021",
+      "citations": 5,
+      "authors": "C Sharp",
+      "venue": "NA",
+      "scholar_id": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4031118"
+    },
+    {
+      "rank": 200,
+      "title": "Hardware neural control of CartPole and F1TENTH race car",
+      "year": "2024",
+      "citations": 1,
+      "authors": "M Paluch, F Bolli, X Deng, AR Navarro, C Gao",
+      "venue": "arXiv preprint arXiv \u2026",
+      "scholar_id": "https://arxiv.org/abs/2407.08681"
+    },
+    {
+      "rank": 201,
+      "title": "Kernel heterogeneity improves sparseness of natural images representations",
+      "year": "2024",
+      "citations": 0,
+      "authors": "HJ Ladret, C Casanova",
+      "venue": "Neuromorphic Computing \u2026",
+      "scholar_id": "https://iopscience.iop.org/article/10.1088/2634-4386/ad5d0f/meta"
+    },
+    {
+      "rank": 202,
+      "title": "Low-power audio classification for ubiquitous sensor networks",
+      "year": "2004",
+      "citations": 36,
+      "authors": "S Ravindran, D Anderson",
+      "venue": "2004 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1326832/"
+    },
+    {
+      "rank": 203,
+      "title": "A neuro-inspired spike-based PID motor controller for multi-motor robots with low cost FPGAs",
+      "year": "2012",
+      "citations": 100,
+      "authors": "A Jimenez-Fernandez, G Jimenez-Moreno",
+      "venue": "Sensors",
+      "scholar_id": "https://www.mdpi.com/1424-8220/12/4/3831"
+    },
+    {
+      "rank": 204,
+      "title": "A 0.5 V 55  64  2 Channel Binaural Silicon Cochlea for Event-Driven Stereo-Audio Sensing",
+      "year": "2016",
+      "citations": 133,
+      "authors": "M Yang, CH Chien, T Delbruck",
+      "venue": "IEEE Journal of Solid \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7574309/"
+    },
+    {
+      "rank": 205,
+      "title": "Speech discrimination based on multiscale spectro-temporal modulations",
+      "year": "2004",
+      "citations": 74,
+      "authors": "N Mesgarani, S Shamma",
+      "venue": "2004 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1326057/"
+    },
+    {
+      "rank": 206,
+      "title": "Emulating Brain-like Rapid Online Learning with Neuromorphic Edge Computing",
+      "year": "2023",
+      "citations": 0,
+      "authors": "KM Stewart",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/6ff3e231c595d94c6c54b80d43a249e5/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 207,
+      "title": "FPAA chips and tools as the center of an Design-Based Analog Systems Education",
+      "year": "2011",
+      "citations": 13,
+      "authors": "P Hasler, C Scholttmann",
+      "venue": "2011 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5937090/"
+    },
+    {
+      "rank": 208,
+      "title": "Analysis of oscillatory weight changes from online learning with filtered spiking feedback",
+      "year": "2017",
+      "citations": 1,
+      "authors": "AR Voelker, C Eliasmith",
+      "venue": "NA",
+      "scholar_id": "https://www.researchgate.net/profile/Aaron-Voelker/publication/320172623_Analysis_of_oscillatory_weight_changes_from_online_learning_with_filtered_spiking_feedback/links/59d28f6aaca2721f4369b1f2/Analysis-of-oscillatory-weight-changes-from-online-learning-with-filtered-spiking-feedback.pdf"
+    },
+    {
+      "rank": 209,
+      "title": "An efficient continuous-tone procedure for the study of frequency discrimination",
+      "year": "2025",
+      "citations": 0,
+      "authors": "JTH Lien, A Uppal, R Chillale, N Fatemi",
+      "venue": "The Journal of the \u2026",
+      "scholar_id": "https://pubs.aip.org/asa/jasa/article/158/5/3929/3372615"
+    },
+    {
+      "rank": 210,
+      "title": "A multistream multiresolution framework for phoneme recognition.",
+      "year": "2010",
+      "citations": 34,
+      "authors": "N Mesgarani, S Thomas, H Hermansky",
+      "venue": "INTERSPEECH",
+      "scholar_id": "https://www.isca-archive.org/interspeech_2010/mesgarani10_interspeech.pdf"
+    },
+    {
+      "rank": 211,
+      "title": "A Unified Visual Saliency Model for Neuromorphic Implementation",
+      "year": "2021",
+      "citations": 0,
+      "authors": "T Uejima",
+      "venue": "NA",
+      "scholar_id": "https://jscholarship.library.jhu.edu/items/0f959b44-06b7-4b98-8193-e66222ef12d4"
+    },
+    {
+      "rank": 212,
+      "title": "Interfacing real-time spiking I/O with the SpiNNaker neuromimetic Architecture",
+      "year": "2010",
+      "citations": 0,
+      "authors": "F Galluppi, D Lester",
+      "venue": "Proceedings 17th International Conference \u2026",
+      "scholar_id": "https://www.academia.edu/download/46465511/Interfacing_Real-Time_Spiking_IO_with_th20160614-10745-pbfl2s.pdf"
+    },
+    {
+      "rank": 213,
+      "title": "Adaptive log domain filters using floating gate transistors",
+      "year": "2004",
+      "citations": 11,
+      "authors": "PA Abshire, EL Wong, Y Zhai",
+      "venue": "2004 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1328123/"
+    },
+    {
+      "rank": 214,
+      "title": "Applications of Silicon Retinas: From Neuroscience to Computer Vision",
+      "year": "2020",
+      "citations": 3,
+      "authors": "G Taverni",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 215,
+      "title": "Discrimination of speech from nonspeech based on multiscale spectro-temporal modulations",
+      "year": "2006",
+      "citations": 312,
+      "authors": "N Mesgarani, M Slaney",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1621204/"
+    },
+    {
+      "rank": 216,
+      "title": "Reconstruction of audio waveforms from spike trains of artificial cochlea models",
+      "year": "2015",
+      "citations": 26,
+      "authors": "AT Zai, S Bhargava, N Mesgarani, SC Liu",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2015.00347/full"
+    },
+    {
+      "rank": 217,
+      "title": "On the use of orientation filters for 3D reconstruction in event-driven stereo vision",
+      "year": "2014",
+      "citations": 74,
+      "authors": "LA Camu\u00f1as-Mesa, T Serrano-Gotarredona",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00048/full"
+    },
+    {
+      "rank": 218,
+      "title": "Retinomorphic chips that see quadruple images",
+      "year": "1999",
+      "citations": 63,
+      "authors": "K Boahen",
+      "venue": "\u2026 of the Seventh International Conference on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/758840/"
+    },
+    {
+      "rank": 219,
+      "title": "Real-time control of a hearing instrument with EEG-based attention decoding",
+      "year": "2025",
+      "citations": 37,
+      "authors": "J Hjortkj\u00e6r, DDE Wong, A Catania",
+      "venue": "Journal of Neural \u2026",
+      "scholar_id": "https://iopscience.iop.org/article/10.1088/1741-2552/ad867c/meta"
+    },
+    {
+      "rank": 220,
+      "title": "Learning in silicon: A floating-gate based, biophysically inspired, neuromorphic hardware system with synaptic plasticity",
+      "year": "2012",
+      "citations": 2,
+      "authors": "S Brink",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/5947f457a6e116e379f9a3bf0fcc9962/1?pq-origsite=gscholar&cbl=18750"
+    },
+    {
+      "rank": 221,
+      "title": "Experimental methods to predict dynamic vision sensor event camera performance",
+      "year": "2022",
+      "citations": 63,
+      "authors": "B McReynolds, R Graca, T Delbruck",
+      "venue": "Optical Engineering",
+      "scholar_id": "https://www.spiedigitallibrary.org/journals/optical-engineering/volume-61/issue-7/074103/Experimental-methods-to-predict-dynamic-vision-sensor-event-camera-performance/10.1117/1.OE.61.7.074103.short"
+    },
+    {
+      "rank": 222,
+      "title": "Neuro-inspired system for real-time vision sensor tilt correction",
+      "year": "2010",
+      "citations": 21,
+      "authors": "A Jim\u00e9nez-Fernandez",
+      "venue": "Proceedings of 2010 \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5537271/"
+    },
+    {
+      "rank": 223,
+      "title": "Unsupervised event-based learning of optical flow, depth, and egomotion",
+      "year": "2019",
+      "citations": 896,
+      "authors": "AZ Zhu, L Yuan, K Chaney",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "http://openaccess.thecvf.com/content_CVPR_2019/html/Zhu_Unsupervised_Event-Based_Learning_of_Optical_Flow_Depth_and_Egomotion_CVPR_2019_paper.html"
+    },
+    {
+      "rank": 224,
+      "title": "Neurorobotic Models of Spatial Navigation and Their Applications",
+      "year": "2019",
+      "citations": 0,
+      "authors": "T Hwu",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/cf66e79014f214b65dea549ba2bafe61/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 225,
+      "title": "Study and implementation of new computational paradigms exploiting neuromorphic hardware architectures",
+      "year": "2023",
+      "citations": 0,
+      "authors": "E Forno",
+      "venue": "NA",
+      "scholar_id": "https://tesidottorato.depositolegale.it/bitstream/20.500.14242/170077/1/conv_ef_thesis-1.pdf"
+    },
+    {
+      "rank": 226,
+      "title": "Speech enhancement based on filtering the spectrotemporal modulations",
+      "year": "2005",
+      "citations": 40,
+      "authors": "N Mesgarani, S Shamma",
+      "venue": "Proceedings.(ICASSP'05). IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1415311/"
+    },
+    {
+      "rank": 227,
+      "title": "TERRENCE C. STEWART",
+      "year": "NA",
+      "citations": 0,
+      "authors": "SP Fellowship",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 228,
+      "title": "HermEIS: A Parallel Multichannel Approach to Rapid Spectral Characterization of Neural MEAs",
+      "year": "2024",
+      "citations": 0,
+      "authors": "A Akwaboah",
+      "venue": "2024 46th Annual \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10781533/"
+    },
+    {
+      "rank": 229,
+      "title": "A configurable event-driven convolutional node with rate saturation mechanism for modular convnet systems implementation",
+      "year": "2018",
+      "citations": 50,
+      "authors": "LA Camunas-Mesa, YL Dominguez-Cordero",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2018.00063/full"
+    },
+    {
+      "rank": 230,
+      "title": "Incorporating large-scale FPAAs into analog design and test courses",
+      "year": "2008",
+      "citations": 26,
+      "authors": "CM Twigg, PE Hasler",
+      "venue": "IEEE Transactions on Education",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4544801/"
+    },
+    {
+      "rank": 231,
+      "title": "A Silicon Central Pattern Generator Controls Locomotion in Vivo",
+      "year": "2008",
+      "citations": 0,
+      "authors": "V Mushahwar",
+      "venue": "IEEE Transactions on Biomedical Circuits and \u2026",
+      "scholar_id": "https://www.academia.edu/download/84967854/tbcas.2008.200186720220426-1-1yhzol8.pdf"
+    },
+    {
+      "rank": 232,
+      "title": "Adaptation of log domain second order filters implemented by floating gate MOSFETs",
+      "year": "2005",
+      "citations": 4,
+      "authors": "Y Zhai, PA Abshire",
+      "venue": "48th Midwest Symposium on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1594044/"
+    },
+    {
+      "rank": 233,
+      "title": "iqr: A Tool for the Construction of Multi-level Simulations of Brain and Behaviour",
+      "year": "2010",
+      "citations": 47,
+      "authors": "U Bernardet, PFMJ Verschure",
+      "venue": "Neuroinformatics",
+      "scholar_id": "https://link.springer.com/article/10.1007/s12021-010-9069-7"
+    },
+    {
+      "rank": 234,
+      "title": "Event-based, 6-DOF camera tracking from photometric depth maps",
+      "year": "2017",
+      "citations": 294,
+      "authors": "G Gallego, JEA Lund, E Mueggler",
+      "venue": "IEEE transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8094962/"
+    },
+    {
+      "rank": 235,
+      "title": "Low-power Spiking Neural Network audio source localisation using a Hilbert Transform audio event encoding scheme",
+      "year": "2025",
+      "citations": 6,
+      "authors": "S Haghighatshoar, DR Muir",
+      "venue": "Communications Engineering",
+      "scholar_id": "https://www.nature.com/articles/s44172-025-00359-9"
+    },
+    {
+      "rank": 236,
+      "title": "Spike-based learning of transfer functions with the SpiNNaker neuromimetic simulator",
+      "year": "2013",
+      "citations": 0,
+      "authors": "S Furber",
+      "venue": "NA",
+      "scholar_id": "https://www.academia.edu/download/124929965/davies.2013.pdf"
+    },
+    {
+      "rank": 237,
+      "title": "Two-dimensional variation of bursting properties in a silicon-neuron half-center oscillator",
+      "year": "2006",
+      "citations": 24,
+      "authors": "MF Simoni, SP DeWeerth",
+      "venue": "IEEE Transactions on Neural \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1703559/"
+    },
+    {
+      "rank": 238,
+      "title": "A retinomorphic chip with parallel pathways: Encoding increasing, on, decreasing, and off visual signals",
+      "year": "2002",
+      "citations": 68,
+      "authors": "K Boahen",
+      "venue": "Analog Integrated Circuits and Signal Processing",
+      "scholar_id": "https://link.springer.com/article/10.1023/A:1013751627357"
+    },
+    {
+      "rank": 239,
+      "title": "Acoustic and linguistic features influence talker change detection",
+      "year": "2020",
+      "citations": 7,
+      "authors": "NK Sharma, V Krishnamohan, S Ganapathy",
+      "venue": "The Journal of the \u2026",
+      "scholar_id": "https://pubs.aip.org/asa/jasa/article/148/5/EL414/631873"
+    },
+    {
+      "rank": 240,
+      "title": "Human ownership of artificial creativity",
+      "year": "2020",
+      "citations": 126,
+      "authors": "JK Eshraghian",
+      "venue": "Nature Machine Intelligence",
+      "scholar_id": "https://www.nature.com/articles/s42256-020-0161-x"
+    },
+    {
+      "rank": 241,
+      "title": "Event-Based Sensory & Signal Processing Architectures",
+      "year": "2025",
+      "citations": 0,
+      "authors": "A Alsakkal",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/0afd1da09ad31ad89fc89252414e4c69/1?pq-origsite=gscholar&cbl=2026366&diss=y"
+    },
+    {
+      "rank": 242,
+      "title": "Outreach",
+      "year": "NA",
+      "citations": 0,
+      "authors": "SI Colloquia, BU Houston, BUU Delaware",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 243,
+      "title": "Information Representation on a Universal Neural Chip",
+      "year": "2013",
+      "citations": 1,
+      "authors": "F Galluppi",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/62568e3a16649255613fbcb00f518f47/1?pq-origsite=gscholar&cbl=51922"
+    },
+    {
+      "rank": 244,
+      "title": "Training-to-learn with memristive devices",
+      "year": "2022",
+      "citations": 6,
+      "authors": "Z Yu, N Leroux, E Neftci",
+      "venue": "2022 International Electron Devices \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10019455/"
+    },
+    {
+      "rank": 245,
+      "title": "An adaptive spiking neural controller for flapping insect-scale robots",
+      "year": "2017",
+      "citations": 15,
+      "authors": "TS Clawson, TC Stewart, C Eliasmith",
+      "venue": "2017 IEEE Symposium \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8285173/"
+    },
+    {
+      "rank": 246,
+      "title": "Spike-based control monitoring and analysis with address event representation",
+      "year": "2009",
+      "citations": 10,
+      "authors": "A Jimenez-Fernandez",
+      "venue": "2009 IEEE/ACS \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/5069439/"
+    },
+    {
+      "rank": 247,
+      "title": "Towards Faster Machine Olfaction: Advances In High-Speed Sensing And Processing",
+      "year": "2025",
+      "citations": 0,
+      "authors": "N Dennler",
+      "venue": "NA",
+      "scholar_id": "https://uhra.herts.ac.uk/id/eprint/26025/"
+    },
+    {
+      "rank": 248,
+      "title": "Scalability and robustness of artificial neural networks",
+      "year": "2016",
+      "citations": 7,
+      "authors": "E Stromatias",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/fd75fca8c35a519b87bfa4582a7e472c/1?pq-origsite=gscholar&cbl=51922"
+    },
+    {
+      "rank": 249,
+      "title": "Neurorobotic Investigation of Biologically Plausible Neural Networks",
+      "year": "2021",
+      "citations": 0,
+      "authors": "X Zou",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/d84dbec786ad7834c1018155545b9050/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 250,
+      "title": "A FPGA implementation of the CAR-FAC cochlear model",
+      "year": "2018",
+      "citations": 49,
+      "authors": "Y Xu, CS Thakur, RK Singh, TJ Hamilton",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2018.00198/full"
+    },
+    {
+      "rank": 251,
+      "title": "Deep spiking neural networks",
+      "year": "2018",
+      "citations": 8,
+      "authors": "Q Liu",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/1b08fcdb006a4b79d9ea94a46593fbfb/1?pq-origsite=gscholar&cbl=2026366&diss=y"
+    },
+    {
+      "rank": 252,
+      "title": "A model of attention-driven scene analysis",
+      "year": "2012",
+      "citations": 12,
+      "authors": "M Slaney, T Agus, SC Liu, M Kaya",
+      "venue": "2012 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6287838/"
+    },
+    {
+      "rank": 253,
+      "title": "Nano-intrinsic true random number generation: A device to data study",
+      "year": "2019",
+      "citations": 35,
+      "authors": "J Kim, H Nili, ND Truong, T Ahmed",
+      "venue": "\u2026 on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8637965/"
+    },
+    {
+      "rank": 254,
+      "title": "HFirst: A temporal approach to object recognition",
+      "year": "2015",
+      "citations": 1,
+      "authors": "N Thakor",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine \u2026",
+      "scholar_id": "https://www.academia.edu/download/112465012/HFirst_Object_recognition.pdf"
+    },
+    {
+      "rank": 255,
+      "title": "Hearing loss and cognitive load",
+      "year": "2015",
+      "citations": 0,
+      "authors": "T Lunner",
+      "venue": ". Telluride Neuromorphic Cognition Engineering \u2026",
+      "scholar_id": "https://www.diva-portal.org/smash/record.jsf?pid=diva2:915253"
+    },
+    {
+      "rank": 256,
+      "title": "Energy-Efficient Event-Based Vision Sensors and Compute-In-Memory Architectures for Neuromorphic and Machine Learning Applications",
+      "year": "2020",
+      "citations": 0,
+      "authors": "RC Kubendran",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/cf4eee1a51d3d5cf65c75ce4a23fa3bd/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 257,
+      "title": "Spike-timing-dependent plasticity with weight dependence evoked from physical constraints",
+      "year": "2012",
+      "citations": 49,
+      "authors": "SA Bamford, AF Murray",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6156765/"
+    },
+    {
+      "rank": 258,
+      "title": "Web-scale multimedia processing and applications [scanning the issue]",
+      "year": "2012",
+      "citations": 4,
+      "authors": "E Chang, SF Chang, AG Hauptmann",
+      "venue": "Proceedings of the \u2026",
+      "scholar_id": "https://www.academia.edu/download/89642244/ee8e6917aeeb6d60dc65d072be9dd67b877e.pdf"
+    },
+    {
+      "rank": 259,
+      "title": "Analysis of encoding degradation in spiking sensors due to spike delay variation",
+      "year": "2016",
+      "citations": 9,
+      "authors": "M Yang, SC Liu, T Delbruck",
+      "venue": "IEEE Transactions on Circuits and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7784761/"
+    },
+    {
+      "rank": 260,
+      "title": "Velocity regulation of 3d bipedal walking robots with uncertain dynamics through adaptive neural network controller",
+      "year": "2020",
+      "citations": 11,
+      "authors": "GA Castillo, B Weng, TC Stewart",
+      "venue": "2020 IEEE/RSJ \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9341569/"
+    },
+    {
+      "rank": 261,
+      "title": "Mechanisms and Architectural Priors for Learning in the Wild",
+      "year": "2021",
+      "citations": 0,
+      "authors": "A Borthakur",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/145be677c4fea5b578d47f84e702d51a/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 262,
+      "title": "Estudio e implementaci\u00f3n de algoritmos de fusi\u00f3n sensorial para sensores pulsantes y cl\u00e1sicos con protocolo aer de comunicaci\u00f3n y aplicaci\u00f3n en sistemas rob\u00f3ticos \u2026",
+      "year": "2014",
+      "citations": 0,
+      "authors": "F P\u00e9rez Pe\u00f1a",
+      "venue": "NA",
+      "scholar_id": "https://rodin.uca.es/handle/10498/23014"
+    },
+    {
+      "rank": 263,
+      "title": "Mimicking biology: applications of cognitive systems to electronic noses",
+      "year": "1999",
+      "citations": 25,
+      "authors": "PE Keller",
+      "venue": "Proceedings of the 1999 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/796696/"
+    },
+    {
+      "rank": 264,
+      "title": "Sensory information processing under physical constraints",
+      "year": "2002",
+      "citations": 6,
+      "authors": "PA Abshire",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/4f0bc2c9586e64b37de802ebd8a272de/1?pq-origsite=gscholar&cbl=18750&diss=y"
+    },
+    {
+      "rank": 265,
+      "title": "An Intelligent Design Environment For Asynchronous Logic (IDEAL)",
+      "year": "2024",
+      "citations": 1,
+      "authors": "R Manohar, K Pingali, M Burtscher, P Joshi, M Guthau",
+      "venue": "NA",
+      "scholar_id": "https://apps.dtic.mil/sti/html/trecms/AD1230529/"
+    },
+    {
+      "rank": 266,
+      "title": "A comparison of regularization methods in forward and backward models for auditory attention decoding",
+      "year": "2018",
+      "citations": 182,
+      "authors": "DDE Wong, SA Fuglsang, J Hjortkj\u00e6r",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2018.00531/full"
+    },
+    {
+      "rank": 267,
+      "title": "How to Build Spiking CPG Models Using Python",
+      "year": "NA",
+      "citations": 0,
+      "authors": "MA Lewis",
+      "venue": "NA",
+      "scholar_id": "https://www.researchgate.net/profile/M-Lewis-4/publication/265304330_How_to_Build_Spiking_CPG_Models_Using_Python/links/555d149308ae8c0cab2a6bce/How-to-Build-Spiking-CPG-Models-Using-Python.pdf"
+    },
+    {
+      "rank": 268,
+      "title": "Active Touch and Behaviour",
+      "year": "2025",
+      "citations": 0,
+      "authors": "S M\u00fcller-Cleve",
+      "venue": "NA",
+      "scholar_id": "https://research.rug.nl/en/publications/active-touch-and-behaviour/"
+    },
+    {
+      "rank": 269,
+      "title": "Learning in spiking neural networks",
+      "year": "2013",
+      "citations": 22,
+      "authors": "S Davies",
+      "venue": "NA",
+      "scholar_id": "https://www.researchgate.net/profile/Sergio-Davies/publication/260869538_Learning_in_Spiking_Neural_Networks/links/621e5d9b7106690c085313a6/Learning-in-Spiking-Neural-Networks.pdf"
+    },
+    {
+      "rank": 270,
+      "title": "SOME CONSTRAINTS ON INTELLIGENT SYSTEMS",
+      "year": "NA",
+      "citations": 0,
+      "authors": "S Grossberg",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 271,
+      "title": "Proximity sensing based on a dynamic vision sensor for mobile devices",
+      "year": "2014",
+      "citations": 38,
+      "authors": "JY Won, H Ryu, T Delbruck, JH Lee",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6847682/"
+    },
+    {
+      "rank": 272,
+      "title": "From adaptive reasoning to cognitive factory: bringing cognitive intelligence to manufacturing technology",
+      "year": "2016",
+      "citations": 5,
+      "authors": "I Sugiarto, C Axenie",
+      "venue": "\u2026 Journal of Industrial Research and Applied \u2026",
+      "scholar_id": "https://jirae.petra.ac.id/index.php/jirae/article/view/19317"
+    },
+    {
+      "rank": 273,
+      "title": "Neural Decoding of Musical Engagement Reveals Tension-Release Dynamics",
+      "year": "2026",
+      "citations": 0,
+      "authors": "AV Barchet, P Patel, S Bickel, A Mehta, MM Farbood",
+      "venue": "bioRxiv",
+      "scholar_id": "https://www.biorxiv.org/content/10.64898/2026.01.15.699693.abstract"
+    },
+    {
+      "rank": 274,
+      "title": "The Development of Bio-Inspired Cortical Feature Maps for Robot Sensorimotor Controllers",
+      "year": "2013",
+      "citations": 0,
+      "authors": "S Adams",
+      "venue": "NA",
+      "scholar_id": "https://www.researchgate.net/profile/Samantha-Adams-4/publication/264249052_The_Development_of_Bio-Inspired_Cortical_Feature_Maps_for_Robot_Sensorimotor_Controllers/links/53d61ca30cf2a7fbb2ea87c0/The-Development-of-Bio-Inspired-Cortical-Feature-Maps-for-Robot-Sensorimotor-Controllers.pdf"
+    },
+    {
+      "rank": 275,
+      "title": "Bias current generators with wide dynamic range",
+      "year": "2005",
+      "citations": 122,
+      "authors": "T Delbr\u00fcck, AV Schaik",
+      "venue": "Analog Integrated Circuits and Signal Processing",
+      "scholar_id": "https://link.springer.com/article/10.1007/s10470-005-1606-1"
+    },
+    {
+      "rank": 276,
+      "title": "Large developing axonal arbors using a distributed and locally-reprogrammable address-event receiver",
+      "year": "2008",
+      "citations": 9,
+      "authors": "SA Bamford, AF Murray",
+      "venue": "2008 IEEE International \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/4633990/"
+    },
+    {
+      "rank": 277,
+      "title": "CHRONOLOGY OF EDUCATION",
+      "year": "NA",
+      "citations": 0,
+      "authors": "M Bhattacharya",
+      "venue": "NA",
+      "scholar_id": "https://neurosci.arizona.edu/sites/default/files/2024-10/Appendix-3-Faculty-CV.pdf"
+    },
+    {
+      "rank": 278,
+      "title": "Development of a multi-compartment neuron model emulation",
+      "year": "2012",
+      "citations": 22,
+      "authors": "S Millner",
+      "venue": "NA",
+      "scholar_id": "https://archiv.ub.uni-heidelberg.de/volltextserver/13979/"
+    },
+    {
+      "rank": 279,
+      "title": "On algorithmic rate-coded AER generation",
+      "year": "2006",
+      "citations": 81,
+      "authors": "A Linares-Barranco, G Jimenez-Moreno",
+      "venue": "\u2026 on Neural Networks",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1629098/"
+    },
+    {
+      "rank": 280,
+      "title": "An analog VLSI low-power envelope periodicity detector",
+      "year": "2005",
+      "citations": 23,
+      "authors": "H Abdalla, TK Horiuchi",
+      "venue": "\u2026 Transactions on Circuits and Systems I \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1506971/"
+    },
+    {
+      "rank": 281,
+      "title": "Earable multimodal sensing and stimulation: a prospective toward unobtrusive closed-loop biofeedback",
+      "year": "2024",
+      "citations": 14,
+      "authors": "Y Xu, A Uppal, MS Lee, K Mahato",
+      "venue": "IEEE Reviews in \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/10771694/"
+    },
+    {
+      "rank": 282,
+      "title": "The UF time machine: A spike based computation architecture",
+      "year": "2010",
+      "citations": 1,
+      "authors": "V Garg",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/c26163eb4bef71a21dcfa039e26878de/1?pq-origsite=gscholar&cbl=18750"
+    },
+    {
+      "rank": 283,
+      "title": "A comparison of temporal response function estimation methods for auditory attention decoding",
+      "year": "2018",
+      "citations": 23,
+      "authors": "DDE Wong, SA Fuglsang, J Hjortkj\u00e6r, E Ceolini",
+      "venue": "Biorxiv",
+      "scholar_id": "https://www.biorxiv.org/content/10.1101/281345.abstract"
+    },
+    {
+      "rank": 284,
+      "title": "A physiologically inspired method for audio classification",
+      "year": "2005",
+      "citations": 28,
+      "authors": "S Ravindran, K Schlemmer, DV Anderson",
+      "venue": "EURASIP Journal on \u2026",
+      "scholar_id": "https://link.springer.com/article/10.1155/ASP.2005.1374"
+    },
+    {
+      "rank": 285,
+      "title": "Energy-E\ufb00icient Recurrent Neural Network Accelerators for Real-Time Inference",
+      "year": "2022",
+      "citations": 3,
+      "authors": "C Gao",
+      "venue": "NA",
+      "scholar_id": "https://www.researchgate.net/profile/Chang-Gao-10/publication/362515555_Energy-Efficient_Recurrent_Neural_Network_Accelerators_for_Real-Time_Inference/links/6303641ae3c7de4c34765101/Energy-Efficient-Recurrent-Neural-Network-Accelerators-for-Real-Time-Inference.pdf"
+    },
+    {
+      "rank": 286,
+      "title": "Dynamic control of the central pattern generator for locomotion",
+      "year": "2006",
+      "citations": 48,
+      "authors": "RJ Vogelstein, F Tenore, R Etienne-Cummings",
+      "venue": "Biological \u2026",
+      "scholar_id": "https://link.springer.com/article/10.1007/s00422-006-0119-z"
+    },
+    {
+      "rank": 287,
+      "title": "Validating event-based vision sensor characterization methods through simulation",
+      "year": "2026",
+      "citations": 0,
+      "authors": "BJ McReynolds, R Graca, T Delbruck",
+      "venue": "Optical \u2026",
+      "scholar_id": "https://www.spiedigitallibrary.org/journals/optical-engineering/volume-65/issue-8/081813/Validating-event-based-vision-sensor-characterization-methods-through-simulation/10.1117/1.OE.65.8.081813.short"
+    },
+    {
+      "rank": 288,
+      "title": "Framework for modeling spiking neural networks on high-performance graphics processors",
+      "year": "2010",
+      "citations": 0,
+      "authors": "JM Nageswaran",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/bc4cee749e1f38f119e2ef35ac0a565b/1?pq-origsite=gscholar&cbl=18750"
+    },
+    {
+      "rank": 289,
+      "title": "Spiking neuron computation with the time machine",
+      "year": "2012",
+      "citations": 10,
+      "authors": "V Garg, R Shekhar, JG Harris",
+      "venue": "IEEE Transactions on \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/6151223/"
+    },
+    {
+      "rank": 290,
+      "title": "Controlling bipedal movement using optic flow",
+      "year": "2004",
+      "citations": 2,
+      "authors": "MA Lewis",
+      "venue": "Optic Flow and Beyond",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-1-4020-2092-6_21"
+    },
+    {
+      "rank": 291,
+      "title": "Analog and digital implementations of retinal processing for robot navigation systems",
+      "year": "2016",
+      "citations": 16,
+      "authors": "DP Moeys",
+      "venue": "NA",
+      "scholar_id": "https://www.research-collection.ethz.ch/bitstreams/c4fe7a87-99d6-405a-963d-6ed83a90369e/download"
+    },
+    {
+      "rank": 292,
+      "title": "Deep correlation analysis for audio-EEG decoding",
+      "year": "2021",
+      "citations": 35,
+      "authors": "JR Katthi, S Ganapathy",
+      "venue": "IEEE Transactions on Neural Systems \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/9641858/"
+    },
+    {
+      "rank": 293,
+      "title": "An\u00e1lisis, dise\u00f1o e implementaci\u00f3n de sistemas neurom\u00f3rficos basados en pulsos para el procesado de informaci\u00f3n de retinas artificiales",
+      "year": "2011",
+      "citations": 1,
+      "authors": "FAG Rodr\u00edguez, F de As\u00eds",
+      "venue": "NA",
+      "scholar_id": "https://idus.us.es/server/api/core/bitstreams/27a0a37f-bc52-4f4a-b08c-12c2bc375129/content"
+    },
+    {
+      "rank": 294,
+      "title": "Communicating on a Shoestring: How Fireflies and Flexible Hardware Can Enable IoT",
+      "year": "NA",
+      "citations": 0,
+      "authors": "A Apsel",
+      "venue": "Materials and Devices Beyond! CMOS",
+      "scholar_id": "https://www.mpi-halle.mpg.de/195809/Abstract_Workshop.pdf#page=30"
+    },
+    {
+      "rank": 295,
+      "title": "Una aportaci\u00f3n al procesado neurom\u00f3rfico de audio basado en modelos pulsantes: Desde la c\u00f3clea a la percepci\u00f3n auditiva",
+      "year": "2013",
+      "citations": 0,
+      "authors": "MLM Amarante",
+      "venue": "NA",
+      "scholar_id": "https://idus.us.es/server/api/core/bitstreams/751aa198-3f61-45ea-81da-afea88a122de/content"
+    },
+    {
+      "rank": 296,
+      "title": "Denoising in the domain of spectrotemporal modulations",
+      "year": "2007",
+      "citations": 43,
+      "authors": "N Mesgarani, S Shamma",
+      "venue": "EURASIP Journal on Audio, Speech, and Music \u2026",
+      "scholar_id": "https://link.springer.com/content/pdf/10.1155/2007/42357.pdf"
+    },
+    {
+      "rank": 297,
+      "title": "A bias generator design kit",
+      "year": "NA",
+      "citations": 0,
+      "authors": "T Delbruck",
+      "venue": "NA",
+      "scholar_id": null
+    },
+    {
+      "rank": 298,
+      "title": "A tutorial on auditory attention identification methods",
+      "year": "2019",
+      "citations": 145,
+      "authors": "E Alickovic, T Lunner, F Gustafsson",
+      "venue": "Frontiers in \u2026",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2019.00153/full"
+    },
+    {
+      "rank": 299,
+      "title": "Reactive robot control using optical analog VLSI sensors",
+      "year": "2002",
+      "citations": 2,
+      "authors": "V Becanovic, A Bredenfeld",
+      "venue": "Proceedings 2002 IEEE \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/1014710/"
+    },
+    {
+      "rank": 300,
+      "title": "A timbre space for speech.",
+      "year": "2005",
+      "citations": 22,
+      "authors": "H Terasawa, M Slaney, J Berger",
+      "venue": "Interspeech",
+      "scholar_id": "https://www.isca-archive.org/interspeech_2005/terasawa05_interspeech.pdf"
+    },
+    {
+      "rank": 301,
+      "title": "The music of silence: part I: responses to musical imagery encode melodic expectations and acoustics",
+      "year": "2021",
+      "citations": 67,
+      "authors": "G Marion, GM Di Liberto, SA Shamma",
+      "venue": "Journal of Neuroscience",
+      "scholar_id": "https://www.jneurosci.org/content/41/35/7435?utm_source=TrendMD&utm_medium=cpc&utm_campaign=JNeurosci_TrendMD_0"
+    },
+    {
+      "rank": 302,
+      "title": "Confidence measures for disparity estimates from energy neuron populations",
+      "year": "2007",
+      "citations": 1,
+      "authors": "KC Tsang",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/37ab54d1d93c125035db8caa5b8e4db9/1?pq-origsite=gscholar&cbl=18750"
+    },
+    {
+      "rank": 303,
+      "title": "Robot path planning using analog circuit phase delay",
+      "year": "2018",
+      "citations": 5,
+      "authors": "S Garvey, S Koziol",
+      "venue": "IEEE Transactions on Systems, Man, and \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/8472929/"
+    },
+    {
+      "rank": 304,
+      "title": "Auditory sketches: sparse representations of sounds based on perceptual models",
+      "year": "2012",
+      "citations": 17,
+      "authors": "C Suied, A Dr\u00e9meau, D Pressnitzer",
+      "venue": "\u2026 Symposium on Computer \u2026",
+      "scholar_id": "https://link.springer.com/chapter/10.1007/978-3-642-41248-6_9"
+    },
+    {
+      "rank": 305,
+      "title": "The neural response to the temporal fine structure of continuous musical pieces is not affected by selective attention",
+      "year": "2021",
+      "citations": 1,
+      "authors": "O Etard, RB Messaoud, G Gaugain, T Reichenbach",
+      "venue": "bioRxiv",
+      "scholar_id": "https://www.biorxiv.org/content/10.1101/2021.01.27.428483.abstract"
+    },
+    {
+      "rank": 306,
+      "title": "Professor of Ophthalmology and Radiology Harvard Medical School Office Address",
+      "year": "NA",
+      "citations": 0,
+      "authors": "JM Wolfe",
+      "venue": "NA",
+      "scholar_id": "https://search.bwh.harvard.edu/new/staff_files/WolfeCVNov%202025.pdf"
+    },
+    {
+      "rank": 307,
+      "title": "Perceptual distance in timbre space",
+      "year": "2005",
+      "citations": 88,
+      "authors": "H Terasawa, M Slaney, J Berger",
+      "venue": "NA",
+      "scholar_id": "https://repository.gatech.edu/entities/publication/9af1de5f-71b1-4417-bf54-1dfa4c83c7b9"
+    },
+    {
+      "rank": 308,
+      "title": "Why is There No Successful Whole Brain Simulation (Yet)?",
+      "year": "2019",
+      "citations": 10,
+      "authors": "KM Stiefel, DS Brooks",
+      "venue": "Biological Theory",
+      "scholar_id": "https://link.springer.com/article/10.1007/s13752-019-00319-5"
+    },
+    {
+      "rank": 309,
+      "title": "Project no: 027787",
+      "year": "NA",
+      "citations": 0,
+      "authors": "J Anem\u00fcller, D Weinshall",
+      "venue": "NA",
+      "scholar_id": "http://www.dirac.uni-oldenburg.de/download/DIRAC_Prog_Rep_Y3.pdf"
+    },
+    {
+      "rank": 310,
+      "title": "Real-time bio-inspired sensory processing",
+      "year": "2012",
+      "citations": 0,
+      "authors": "GM Orchard",
+      "venue": "NA",
+      "scholar_id": "https://search.proquest.com/openview/7a999972985ae87644b4278411c2a4e4/1?pq-origsite=gscholar&cbl=18750"
+    }
+  ]
+}

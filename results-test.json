@@ -1,0 +1,100 @@
+{
+  "query": "\"telluride neuromorphic\"",
+  "search_url": "https://scholar.google.ch/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5",
+  "total_results": 10,
+  "total_citations": 561,
+  "h_index": 6,
+  "i10_index": 5,
+  "papers": [
+    {
+      "rank": 1,
+      "title": "Frontiers in neuromorphic engineering",
+      "year": "2011",
+      "citations": 292,
+      "authors": "G Indiveri, TK Horiuchi",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2011.00118/full"
+    },
+    {
+      "rank": 2,
+      "title": "Research topic: neuromorphic engineering systems and applications. A snapshot of neuromorphic systems engineering",
+      "year": "2014",
+      "citations": 6,
+      "authors": "T Delbruck, A Van Schaik, J Hasler",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00424/full"
+    },
+    {
+      "rank": 3,
+      "title": "Compiling probabilistic, bio-inspired circuits on a field programmable analog array",
+      "year": "2014",
+      "citations": 19,
+      "authors": "B Marr, J Hasler",
+      "venue": "Frontiers in neuroscience",
+      "scholar_id": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2014.00086/full"
+    },
+    {
+      "rank": 4,
+      "title": "Workshop on Neuromorphic Engineering",
+      "year": "2005",
+      "citations": 0,
+      "authors": "CO Telluride",
+      "venue": "Workshop background",
+      "scholar_id": "https://www.academia.edu/download/74093364/WORKSHOP_ON_NEUROMORPHIC_ENGINEERING20211102-13186-1sqvdwx.pdf"
+    },
+    {
+      "rank": 5,
+      "title": "Neuromorphic is dead. Long live neuromorphic.",
+      "year": "2025",
+      "citations": 27,
+      "authors": "G Indiveri",
+      "venue": "Neuron",
+      "scholar_id": "https://www.cell.com/neuron/abstract/S0896-6273(25)00708-1"
+    },
+    {
+      "rank": 6,
+      "title": "Neuromorphic engineering systems and applications",
+      "year": "2015",
+      "citations": 4,
+      "authors": "A van Schaik, T Delbruck, J Hasler",
+      "venue": "NA",
+      "scholar_id": "https://books.google.com/books?hl=en&lr=&id=y6xFCgAAQBAJ&oi=fnd&pg=PP1&dq=%22telluride+neuromorphic%22&ots=lWK_fDsumO&sig=FuNcEGJk5zaaKERKDbvrvrkGtBA"
+    },
+    {
+      "rank": 7,
+      "title": "A self-driving robot using deep convolutional neural networks on neuromorphic hardware",
+      "year": "2017",
+      "citations": 77,
+      "authors": "T Hwu, J Isbell, N Oros",
+      "venue": "2017 International Joint \u2026",
+      "scholar_id": "https://ieeexplore.ieee.org/abstract/document/7965912/"
+    },
+    {
+      "rank": 8,
+      "title": "Benchmarks for progress in neuromorphic computing",
+      "year": "2019",
+      "citations": 135,
+      "authors": "M Davies",
+      "venue": "Nature Machine Intelligence",
+      "scholar_id": "https://www.nature.com/articles/s42256-019-0097-1"
+    },
+    {
+      "rank": 9,
+      "title": "Addressing neuron-to-network energy-efficiency gap by investigating neuromorphic processors as a unified dynamical system",
+      "year": "2019",
+      "citations": 0,
+      "authors": "S Chakrabartty",
+      "venue": "NSF Award Number 1935073. Directorate \u2026",
+      "scholar_id": "https://ui.adsabs.harvard.edu/abs/2019nsf....1935073C/abstract"
+    },
+    {
+      "rank": 10,
+      "title": "Pay attention, please: Attention at the telluride neuromorphic cognition workshop",
+      "year": "2012",
+      "citations": 1,
+      "authors": "M Slaney",
+      "venue": "IEEE SLTC Newsletter",
+      "scholar_id": "https://www.microsoft.com/en-us/research/wp-content/uploads/2012/11/Slaney2012PayAttentionPlease.pdf"
+    }
+  ]
+}
