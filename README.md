@@ -23,6 +23,11 @@ Options:
 - `--use-free-proxy` — use rotating free proxies if Scholar blocks your IP
 - `--retries 5 --retry-wait 60` — retry blocked startup requests with backoff
 - `--json-out results.json` — write full paper list and metrics to JSON
+- `--md-out results.md` — write formatted summary for pasting into Google Sites
+
+## Output
+
+After a run, open [results.md](results.md) for a formatted summary ready to paste into Google Sites.
 
 ## Metrics
 

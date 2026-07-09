@@ -16,6 +16,7 @@ from scholarly._proxy_generator import MaxTriesExceededException
 
 
 QUERY = '"telluride neuromorphic"'
+TOP_PAPERS = 30 
 CUSTOM_URL = (
     "/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5"
 )
@@ -383,10 +384,95 @@ def build_stats(raw_papers: list[dict]) -> ImpactStats:
     )
 
 
-def write_results(
-    json_out: Path,
+def format_count(value: int) -> str:
+    return f"{value:,}"
+
+
+def format_results_md(
     stats: ImpactStats,
     scholar_total: int | None,
+    *,
+    partial: bool = False,
+    note: str = "",
+) -> str:
+    now = datetime.now()
+    generated = f"{now.strftime('%B')} {now.day}, {now.year}"
+    lines = [
+        "# Telluride Neuromorphic — Google Scholar Impact",
+        "",
+        f"*Updated: {generated}*",
+        "",
+        f'**Search query:** {stats.query}',
+    ]
+    if scholar_total is not None:
+        lines.append(f"**Scholar results (approx.):** {format_count(scholar_total)}")
+    if partial:
+        status = note or "partial results"
+        lines.extend(["", f"*Note: {status}.*"])
+    lines.extend([
+        "",
+        "## Summary",
+        "",
+        f"- **Papers found:** {format_count(stats.total_results)}",
+        f"- **Total citations:** {format_count(stats.total_citations)}",
+        f"- **h-index:** {stats.h_index}",
+        f"- **i10-index:** {stats.i10_index}",
+        "",
+        f"## Top {TOP_PAPERS} papers by citations",
+        "",
+    ])
+
+    top = sorted(stats.papers, key=lambda p: p.citations, reverse=True)[:TOP_PAPERS]
+    for i, paper in enumerate(top, start=1):
+        year = paper.year or "n.d."
+        lines.append(
+            f"**{i}. {paper.title}** ({year}) — "
+            f"{format_count(paper.citations)} citations"
+        )
+        details: list[str] = []
+        if paper.authors:
+            details.append(f"*{paper.authors}*")
+        if paper.venue:
+            details.append(paper.venue)
+        if details:
+            lines.append(" · ".join(details))
+        if paper.scholar_id and paper.scholar_id.startswith(("http://", "https://")):
+            lines.append(f"[View paper]({paper.scholar_id})")
+        lines.append("")
+
+    lines.extend([
+        "---",
+        "",
+        "*Metrics computed from Google Scholar search results matching "
+        '"telluride neuromorphic". h-index: largest h where h papers each have '
+        "at least h citations. i10-index: papers with at least 10 citations.*",
+    ])
+    return "\n".join(lines)
+
+
+def write_results_md(
+    md_out: Path,
+    stats: ImpactStats,
+    scholar_total: int | None,
+    *,
+    partial: bool = False,
+    note: str = "",
+) -> None:
+    md_out.write_text(
+        format_results_md(stats, scholar_total, partial=partial, note=note),
+        encoding="utf-8",
+    )
+    log_progress(f"Wrote {md_out}")
+
+
+def write_results(
+    json_out: Path,
+    md_out: Path,
+    stats: ImpactStats,
+    scholar_total: int | None,
+    *,
+    partial: bool = False,
+    note: str = "",
 ) -> None:
     payload = {
         "query": stats.query,
@@ -400,6 +486,7 @@ def write_results(
     }
     json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     log_progress(f"Wrote {json_out}")
+    write_results_md(md_out, stats, scholar_total, partial=partial, note=note)
 
 
 def print_summary(stats: ImpactStats, *, partial: bool = False, note: str = "interrupted") -> None:
@@ -415,8 +502,8 @@ def print_summary(stats: ImpactStats, *, partial: bool = False, note: str = "int
     print(f"h-index:           {stats.h_index}")
     print(f"i10-index:         {stats.i10_index}")
     print()
-    print("Top 15 papers by citations:")
-    top = sorted(stats.papers, key=lambda p: p.citations, reverse=True)[:15]
+    print(f"Top {TOP_PAPERS} papers by citations:")
+    top = sorted(stats.papers, key=lambda p: p.citations, reverse=True)[:TOP_PAPERS]
     for i, paper in enumerate(top, start=1):
         year = paper.year or "?"
         print(f"  {i:2d}. [{paper.citations:4d} cites, {year}] {paper.title}")
@@ -435,6 +522,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=Path("results.json"),
         help="Path to write full JSON results",
+    )
+    parser.add_argument(
+        "--md-out",
+        type=Path,
+        default=Path("results.md"),
+        help="Path to write formatted Markdown for Google Sites (default: results.md)",
     )
     parser.add_argument(
         "--max-papers",
@@ -494,13 +587,13 @@ def main(argv: list[str] | None = None) -> int:
             if args.max_papers == 0:
                 log_progress("Checkpoint already satisfies --max-papers.")
                 stats = build_stats(raw_papers)
-                write_results(args.json_out, stats, scholar_total_hint)
+                write_results(args.json_out, args.md_out, stats, scholar_total_hint)
                 print_summary(stats)
                 return 0
         if checkpoint_complete and raw_papers:
             log_progress("Checkpoint is complete; skipping fetch.")
             stats = build_stats(raw_papers)
-            write_results(args.json_out, stats, scholar_total_hint)
+            write_results(args.json_out, args.md_out, stats, scholar_total_hint)
             print_summary(stats)
             return 0
 
@@ -530,7 +623,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         if raw_papers:
             stats = build_stats(raw_papers)
-            write_results(args.json_out, stats, scholar_total_hint)
+            write_results(
+                args.json_out,
+                args.md_out,
+                stats,
+                scholar_total_hint,
+                partial=True,
+                note="fetch failed; showing checkpoint",
+            )
             print_summary(stats, partial=True, note="fetch failed; showing checkpoint")
             return 1
         return 1
@@ -545,7 +645,17 @@ def main(argv: list[str] | None = None) -> int:
     stats = build_stats(raw_papers)
     scholar_total = scholar_total or scholar_total_hint
 
-    write_results(args.json_out, stats, scholar_total)
+    if interrupted:
+        write_results(
+            args.json_out,
+            args.md_out,
+            stats,
+            scholar_total,
+            partial=True,
+            note="interrupted before fetch completed",
+        )
+    else:
+        write_results(args.json_out, args.md_out, stats, scholar_total)
     if interrupted:
         write_checkpoint(
             args.checkpoint,
