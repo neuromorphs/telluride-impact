@@ -1,5 +1,11 @@
 .venv/
+.env
 results.json
+results-ack.json
+results-ack.md
+results-ack.html
+checkpoint-ack.json
 __pycache__/
 *.pyc
 uv.lock
+scraperAPI-key.txt
