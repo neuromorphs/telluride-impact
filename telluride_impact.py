@@ -11,7 +11,7 @@ import os
 import re
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -25,11 +25,12 @@ TOP_PAPERS = 50
 IMPACT_CUSTOM_URL = (
     "/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5"
 )
-ACK_QUERY = "Telluride AROUND(20) workshop"
+ACK_QUERY = "Telluride AROUND(20) neuromorphic AROUND(20) workshop"
 ACK_CUSTOM_URL = (
-    "/scholar?q=Telluride+AROUND(20)+workshop&hl=en&as_sdt=0,5"
+    "/scholar?q=Telluride+AROUND(20)+neuromorphic+AROUND(20)+workshop&hl=en&as_sdt=0,5"
 )
 ACK_PROXIMITY_WINDOW = 20
+DEFAULT_MIN_CITATIONS = 2
 CHECKPOINT_INTERVAL = 10
 SCHOLAR_HOST_DEFAULT = "https://scholar.google.ch"
 SCRAPERAPI_ENV_VAR = "SCRAPERAPI_API_KEY"
@@ -47,6 +48,7 @@ class RunConfig:
     default_md_out: Path
     default_html_out: Path
     proximity_window: int = ACK_PROXIMITY_WINDOW
+    min_citations: int = DEFAULT_MIN_CITATIONS
 
     @classmethod
     def impact(cls) -> RunConfig:
@@ -67,7 +69,7 @@ class RunConfig:
             mode="acknowledgements",
             query=ACK_QUERY,
             custom_url=ACK_CUSTOM_URL,
-            search_url="https://scholar.google.ch/scholar?q=Telluride+AROUND(20)+workshop&hl=en&as_sdt=0,5",
+            search_url="https://scholar.google.com/scholar?q=Telluride+AROUND(20)+neuromorphic+AROUND(20)+workshop&hl=en&as_sdt=0,5",
             default_checkpoint=Path("checkpoint-ack.json"),
             default_json_out=Path("results-ack.json"),
             default_md_out=Path("results-ack.md"),
@@ -102,11 +104,33 @@ class ImpactStats:
 def parse_citations(pub: dict) -> int:
     cites = pub.get("num_citations")
     if cites is None:
+        cites = pub.get("citations")
+    if cites is None:
         return 0
     try:
         return int(cites)
     except (TypeError, ValueError):
         return 0
+
+
+def filter_raw_papers_by_min_citations(
+    raw_papers: list[dict],
+    min_citations: int,
+) -> tuple[list[dict], int]:
+    if min_citations <= 0:
+        return raw_papers, 0
+    kept: list[dict] = []
+    skipped = 0
+    for pub in raw_papers:
+        if parse_citations(pub) >= min_citations:
+            kept.append(pub)
+        else:
+            skipped += 1
+    if skipped:
+        log_progress(
+            f"Skipped {skipped} papers with fewer than {min_citations} citations."
+        )
+    return kept, skipped
 
 
 def parse_year(pub: dict) -> str | None:
@@ -478,6 +502,71 @@ def normalize_title_for_match(title: str) -> str:
     title = clean_scholar_title(title)
     title = re.sub(r"[^a-z0-9×µ]+", " ", title.lower()).strip()
     return title.replace("×", "x").replace("µ", "u")
+
+
+ACK_TITLE_STOPWORDS = frozenset({"a", "an", "the", "of"})
+
+
+def cluster_key_for_ack_merge(title: str) -> str:
+    norm = normalize_title_for_match(title)
+    if not norm:
+        return ""
+    tokens = [
+        token
+        for token in norm.split()
+        if token not in ACK_TITLE_STOPWORDS
+    ]
+    tokens = [token.replace("extending", "extension") for token in tokens]
+    return " ".join(tokens)
+
+
+def merge_ack_publications_by_title(
+    pubs: list[dict],
+) -> tuple[list[dict], int, int]:
+    groups: dict[str, list[dict]] = {}
+    for pub in pubs:
+        title = pub.get("bib", {}).get("title", "")
+        key = cluster_key_for_ack_merge(title)
+        if not key:
+            continue
+        groups.setdefault(key, []).append(pub)
+
+    merged: list[dict] = []
+    ack_skipped = 0
+    title_merged = 0
+    for members in groups.values():
+        donors = [pub for pub in members if pub.get("_ack_match")]
+        if not donors:
+            ack_skipped += len(members)
+            continue
+
+        best = max(members, key=parse_citations)
+        donor = max(donors, key=lambda pub: len(pub.get("_ack_match") or ""))
+        if best.get("_ack_match") is None:
+            best = copy.deepcopy(best)
+            best["_ack_match"] = donor["_ack_match"]
+            best["_ack_field"] = donor.get("_ack_field")
+            best["_ack_source"] = "scholar_snippet_title_merge"
+            if len(members) > 1:
+                title_merged += 1
+        elif len(members) > 1:
+            donor_match = donor.get("_ack_match") or ""
+            best_match = best.get("_ack_match") or ""
+            if len(donor_match) > len(best_match):
+                best = copy.deepcopy(best)
+                best["_ack_match"] = donor_match
+                best["_ack_field"] = donor.get("_ack_field")
+                best["_ack_source"] = "scholar_snippet_title_merge"
+            if len(members) > 1 and any(
+                parse_citations(pub) < parse_citations(best) for pub in members
+            ):
+                title_merged += 1
+        merged.append(best)
+
+    merged.sort(key=parse_citations, reverse=True)
+    for index, pub in enumerate(merged, start=1):
+        pub["gsrank"] = index
+    return merged, ack_skipped, title_merged
 
 
 def title_match_score(expected: str, actual: str) -> int:
@@ -1038,11 +1127,14 @@ def import_scholar_html_pages(
         raise ValueError(f"No Scholar HTML pages found in {directory}")
 
     raw_papers: list[dict] = []
+    imported_pubs: list[dict] = []
     seen: set[str] = set()
     scholar_total: int | None = None
     scholar_scanned = 0
     citations_skipped = 0
     duplicates_skipped = 0
+    ack_skipped = 0
+    title_merged = 0
 
     for page_path in pages:
         soup = BeautifulSoup(page_path.read_text(encoding="utf-8", errors="replace"), "html.parser")
@@ -1072,13 +1164,30 @@ def import_scholar_html_pages(
                 duplicates_skipped += 1
                 continue
             seen.add(identity)
-            pub["gsrank"] = len(raw_papers) + 1
-            raw_papers.append(pub)
+            if cfg.mode == "acknowledgements":
+                ack = find_acknowledgement_in_pub(pub, window=cfg.proximity_window)
+                if ack is not None:
+                    pub["_ack_match"], pub["_ack_field"] = ack
+                    pub["_ack_source"] = "scholar_snippet"
+            imported_pubs.append(pub)
 
-    log_progress(
-        f"Imported {len(raw_papers)} papers from {len(pages)} HTML pages in {directory} "
-        f"(skipped {citations_skipped} [CITATION] entries, {duplicates_skipped} duplicates)."
-    )
+    if cfg.mode == "acknowledgements":
+        raw_papers, ack_skipped, title_merged = merge_ack_publications_by_title(imported_pubs)
+    else:
+        raw_papers = imported_pubs
+        for index, pub in enumerate(raw_papers, start=1):
+            pub["gsrank"] = index
+
+    log_parts = [
+        f"Imported {len(raw_papers)} papers from {len(pages)} HTML pages in {directory}",
+        f"skipped {citations_skipped} [CITATION] entries",
+        f"{duplicates_skipped} duplicates",
+    ]
+    if cfg.mode == "acknowledgements":
+        log_parts.append(f"{ack_skipped} without proximity match")
+        if title_merged:
+            log_parts.append(f"{title_merged} merged by title")
+    log_progress(", ".join(log_parts) + ".")
     if scholar_total is not None:
         log_progress(f"Scholar total estimate from HTML: ~{scholar_total}")
     return raw_papers, scholar_total, scholar_scanned
@@ -1101,7 +1210,7 @@ def window_matches_acknowledgement(window: str) -> bool:
         return False
     if not re.search(r"workshop", window, re.IGNORECASE):
         return False
-    if not re.search(r"engineering", window, re.IGNORECASE):
+    if not re.search(r"neuromorphic", window, re.IGNORECASE):
         return False
     return True
 
@@ -1160,6 +1269,7 @@ def write_checkpoint(
     scholar_total: int | None = None,
     scholar_scanned: int | None = None,
 ) -> None:
+    raw_papers, _ = filter_raw_papers_by_min_citations(raw_papers, cfg.min_citations)
     payload = {
         "mode": cfg.mode,
         "query": cfg.query,
@@ -1333,7 +1443,7 @@ def fetch_all_papers(
     if cfg.mode == "acknowledgements":
         log_progress(
             f"Acknowledgement mode: scanning Scholar results and keeping papers where "
-            f"Telluride + workshop + engineering appear within {cfg.proximity_window} words "
+            f"Telluride + neuromorphic + workshop appear within {cfg.proximity_window} words "
             f"in title or abstract."
         )
     if scholar_total is not None:
@@ -1444,6 +1554,8 @@ def fetch_all_papers(
             else:
                 pub["_ack_match"], pub["_ack_field"] = ack
                 pub["_ack_source"] = "scholar_snippet"
+        if keep and cfg.min_citations > 0 and parse_citations(pub) < cfg.min_citations:
+            keep = False
 
         if keep:
             if fill_authors:
@@ -1522,16 +1634,24 @@ def normalize_json_venue(venue: str | None) -> str:
     return venue_str
 
 
-def load_stats_from_json(path: Path, cfg: RunConfig) -> tuple[ImpactStats, int | None, int]:
+def load_stats_from_json(path: Path, cfg: RunConfig) -> tuple[ImpactStats, int | None, int, RunConfig]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("mode") and data.get("mode") != cfg.mode:
         raise ValueError(
             f"Results mode {data.get('mode')!r} does not match run mode {cfg.mode!r}."
         )
+    if data.get("search_url"):
+        cfg = replace(cfg, search_url=str(data["search_url"]))
+    if data.get("min_citations") is not None:
+        cfg = replace(cfg, min_citations=int(data["min_citations"]))
     papers: list[Paper] = []
     citation_counts: list[int] = []
+    skipped = 0
     for idx, paper in enumerate(data.get("papers", []), start=1):
         cites = int(paper.get("citations", 0))
+        if cfg.min_citations > 0 and cites < cfg.min_citations:
+            skipped += 1
+            continue
         citation_counts.append(cites)
         papers.append(
             Paper(
@@ -1557,11 +1677,16 @@ def load_stats_from_json(path: Path, cfg: RunConfig) -> tuple[ImpactStats, int |
     )
     scholar_total = data.get("scholar_total_estimate")
     scholar_scanned = int(data.get("scholar_scanned") or len(papers))
+    if skipped:
+        log_progress(
+            f"Skipped {skipped} papers with fewer than {cfg.min_citations} citations."
+        )
     log_progress(f"Loaded {len(papers)} papers from {path} for export.")
-    return stats, scholar_total, scholar_scanned
+    return stats, scholar_total, scholar_scanned, cfg
 
 
 def build_stats(raw_papers: list[dict], cfg: RunConfig) -> ImpactStats:
+    raw_papers, _ = filter_raw_papers_by_min_citations(raw_papers, cfg.min_citations)
     papers: list[Paper] = []
     citation_counts: list[int] = []
 
@@ -1666,7 +1791,7 @@ def format_results_md(
 
     if cfg.mode == "acknowledgements":
         footer = (
-            "*Matches require case-sensitive Telluride plus workshop and engineering "
+            "*Matches require case-sensitive Telluride plus neuromorphic and workshop "
             f"within {cfg.proximity_window} words in Scholar title or abstract snippets. "
             "Acknowledgement-only mentions in full papers are not indexed by Scholar.*"
         )
@@ -1740,8 +1865,23 @@ def format_results_html(
             f"{format_count(scholar_scanned)}</p>"
         )
 
+    search_url = html.escape(cfg.search_url, quote=True)
+    search_url_line = (
+        f'<p><strong>Search URL:</strong> '
+        f'<a href="{search_url}">{html.escape(cfg.search_url)}</a></p>'
+    )
+    if cfg.min_citations > 0:
+        min_citations_line = (
+            f"<p><strong>Minimum citations:</strong> {cfg.min_citations} "
+            f"(papers with fewer citations excluded)</p>"
+        )
+    else:
+        min_citations_line = (
+            "<p><strong>Minimum citations:</strong> none (filter disabled)</p>"
+        )
+
     footer = (
-        "Matches require case-sensitive Telluride plus workshop and engineering "
+        "Matches require case-sensitive Telluride plus neuromorphic and workshop "
         f"within {cfg.proximity_window} words in Scholar title or abstract snippets."
         if cfg.mode == "acknowledgements"
         else "Metrics computed from Google Scholar search results matching "
@@ -1808,6 +1948,8 @@ def format_results_html(
   <h1>{html.escape(page_title)}</h1>
   <p class="updated"><em>Updated: {html.escape(generated)}</em></p>
   <p><strong>Search query:</strong> {html.escape(stats.query)}</p>
+  {search_url_line}
+  {min_citations_line}
   {scholar_line}
   {scanned_line}
   {partial_note}
@@ -1903,6 +2045,7 @@ def write_results(
         "total_citations": stats.total_citations,
         "h_index": stats.h_index,
         "i10_index": stats.i10_index,
+        "min_citations": cfg.min_citations,
         "papers": [asdict(p) for p in stats.papers],
     }
     json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -1969,7 +2112,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=("impact", "acknowledgements"),
         default="impact",
         help="impact: citation metrics for telluride neuromorphic papers; "
-        "acknowledgements: scan Telluride/workshop Scholar hits and keep proximity matches",
+        "acknowledgements: scan Telluride/neuromorphic/workshop Scholar hits and keep proximity matches",
     )
     parser.add_argument(
         "--delay",
@@ -2009,6 +2152,13 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         metavar="N",
         help="acknowledgements mode only: stop after scanning N Scholar hits",
+    )
+    parser.add_argument(
+        "--min-citations",
+        type=int,
+        default=DEFAULT_MIN_CITATIONS,
+        metavar="N",
+        help="drop papers with fewer than N citations (default: 2; use 0 to disable)",
     )
     parser.add_argument(
         "--checkpoint",
@@ -2097,6 +2247,7 @@ def main(argv: list[str] | None = None) -> int:
     scraperapi_country = args.scraperapi_country or None
 
     cfg = RunConfig.acknowledgements() if args.mode == "acknowledgements" else RunConfig.impact()
+    cfg = replace(cfg, min_citations=args.min_citations)
     if args.checkpoint is None:
         args.checkpoint = cfg.default_checkpoint
     if args.json_out is None:
@@ -2150,7 +2301,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.json_out.exists():
             print(f"No papers to export. Ensure {args.json_out} exists.", file=sys.stderr)
             return 1
-        stats, scholar_total_hint, scholar_scanned_hint = load_stats_from_json(args.json_out, cfg)
+        stats, scholar_total_hint, scholar_scanned_hint, cfg = load_stats_from_json(args.json_out, cfg)
         write_results(
             args.json_out,
             args.md_out,
