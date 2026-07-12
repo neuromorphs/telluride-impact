@@ -21,7 +21,7 @@ from scholarly._proxy_generator import MaxTriesExceededException
 
 
 QUERY = '"telluride neuromorphic"'
-TOP_PAPERS = 50
+TOP_PAPERS = 100
 IMPACT_CUSTOM_URL = (
     "/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5"
 )
@@ -1727,6 +1727,20 @@ def format_count(value: int) -> str:
     return f"{value:,}"
 
 
+def format_h_index_summary(h_index: int) -> str:
+    return (
+        f"{h_index} ({format_count(h_index)} papers have at least "
+        f"{h_index} citations)"
+    )
+
+
+def format_i10_index_summary(i10_index: int) -> str:
+    return (
+        f"{i10_index} ({format_count(i10_index)} papers have at least "
+        f"10 citations)"
+    )
+
+
 def format_results_md(
     stats: ImpactStats,
     cfg: RunConfig,
@@ -1763,8 +1777,8 @@ def format_results_md(
         "",
         f"- **Papers matched:** {format_count(stats.total_results)}",
         f"- **Total citations:** {format_count(stats.total_citations)}",
-        f"- **h-index:** {stats.h_index}",
-        f"- **i10-index:** {stats.i10_index}",
+        f"- **h-index:** {format_h_index_summary(stats.h_index)}",
+        f"- **i10-index:** {format_i10_index_summary(stats.i10_index)}",
         "",
         f"## Top {TOP_PAPERS} papers by citations",
         "",
@@ -1897,36 +1911,36 @@ def format_results_html(
   <style>
     body {{
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.45;
+      line-height: 1.25;
       color: #202124;
       max-width: 56rem;
       margin: 0 auto;
-      padding: 1rem 1.25rem 2rem;
+      padding: 0.75rem 1rem 1rem;
       font-size: 0.95rem;
     }}
-    h1 {{
+    h2.page-title {{
       font-size: 1.6rem;
-      margin-bottom: 0.25rem;
+      margin: 0 0 0.25rem;
     }}
-    h2 {{
+    h3 {{
       font-size: 1.15rem;
-      margin-top: 1.5rem;
+      margin: 0.75rem 0 0.25rem;
       border-bottom: 1px solid #dadce0;
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.15rem;
+    }}
+    p {{
+      margin: 0.15rem 0;
     }}
     .updated, .note, .lead, .match {{
       color: #5f6368;
     }}
-    .summary {{
-      margin: 0.75rem 0;
+    ul, ol {{
+      margin: 0.25rem 0;
       padding-left: 1.25rem;
     }}
-    ol.papers {{
-      margin: 0.6rem 0 0;
-      padding-left: 1.4rem;
-    }}
-    ol.papers li {{
-      margin: 0.3rem 0;
+    .summary li, ol.papers li {{
+      margin: 0;
+      padding: 0;
     }}
     a {{
       color: #1a73e8;
@@ -1936,16 +1950,19 @@ def format_results_html(
       text-decoration: underline;
     }}
     footer {{
-      margin-top: 1.5rem;
-      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
       border-top: 1px solid #dadce0;
       color: #5f6368;
       font-size: 0.9rem;
     }}
+    footer p {{
+      margin: 0;
+    }}
   </style>
 </head>
 <body>
-  <h1>{html.escape(page_title)}</h1>
+  <h2 class="page-title">{html.escape(page_title)}</h2>
   <p class="updated"><em>Updated: {html.escape(generated)}</em></p>
   <p><strong>Search query:</strong> {html.escape(stats.query)}</p>
   {search_url_line}
@@ -1954,15 +1971,15 @@ def format_results_html(
   {scanned_line}
   {partial_note}
 
-  <h2>Summary</h2>
+  <h3>Summary</h3>
   <ul class="summary">
     <li><strong>Papers matched:</strong> {format_count(stats.total_results)}</li>
     <li><strong>Total citations:</strong> {format_count(stats.total_citations)}</li>
-    <li><strong>h-index:</strong> {stats.h_index}</li>
-    <li><strong>i10-index:</strong> {stats.i10_index}</li>
+    <li><strong>h-index:</strong> {html.escape(format_h_index_summary(stats.h_index))}</li>
+    <li><strong>i10-index:</strong> {html.escape(format_i10_index_summary(stats.i10_index))}</li>
   </ul>
 
-  <h2>Top {TOP_PAPERS} papers by citations</h2>
+  <h3>Top {TOP_PAPERS} papers by citations</h3>
   <ol class="papers">
   {paper_items}
   </ol>
