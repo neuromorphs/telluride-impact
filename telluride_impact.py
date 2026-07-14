@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import copy
 import html
 import json
@@ -22,6 +23,14 @@ from scholarly._proxy_generator import MaxTriesExceededException
 
 QUERY = '"telluride neuromorphic"'
 TOP_PAPERS = 100
+SCHOLAR_PROFILE_NAME = "Telluride Neuromorphic Workshop"
+SCHOLAR_PROFILE_AFFILIATION = (
+    "Telluride Neuromorphic Cognition Engineering Workshop"
+)
+SCHOLAR_PROFILE_INTERESTS = (
+    "Neuromorphic engineering, workshop impact, Telluride, Google Scholar"
+)
+SCHOLAR_PROFILE_LOGO = Path("telluride logo background.png")
 IMPACT_CUSTOM_URL = (
     "/scholar?q=%22telluride+neuromorphic%22&hl=en&as_sdt=0,5"
 )
@@ -31,6 +40,9 @@ ACK_CUSTOM_URL = (
 )
 ACK_PROXIMITY_WINDOW = 20
 DEFAULT_MIN_CITATIONS = 2
+DEFAULT_SUPPLEMENTAL_PAPERS = Path("missing-from-search-papers.txt")
+SUPPLEMENTAL_MATCH_SOURCE = "manual_supplement"
+SUPPLEMENTAL_MATCH_FIELD = "supplemental"
 CHECKPOINT_INTERVAL = 10
 SCHOLAR_HOST_DEFAULT = "https://scholar.google.ch"
 SCRAPERAPI_ENV_VAR = "SCRAPERAPI_API_KEY"
@@ -817,6 +829,169 @@ def paper_dict_to_pub(paper: dict) -> dict:
         },
     }
     return pub
+
+
+def normalize_paper_url(url: str | None) -> str:
+    if not url:
+        return ""
+    return url.strip().rstrip("/").lower()
+
+
+def parse_supplemental_paper_block(block: str) -> dict | None:
+    lines = [
+        line.strip()
+        for line in block.strip().splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+    if not lines:
+        return None
+
+    url = lines[0]
+    if not url.startswith(("http://", "https://")):
+        raise ValueError(f"Supplemental paper block must start with a URL, got: {url!r}")
+
+    fields: dict[str, str] = {}
+    for line in lines[1:]:
+        if ":" not in line:
+            raise ValueError(f"Invalid supplemental field line (expected key: value): {line!r}")
+        key, value = line.split(":", 1)
+        fields[key.strip().lower()] = value.strip()
+
+    title = fields.get("title") or url
+    authors_raw = fields.get("authors", "")
+    authors = [a.strip() for a in authors_raw.split(",") if a.strip()]
+    citations = int(fields["citations"]) if fields.get("citations") else 0
+    note = fields.get("note") or (
+        "Manually added: incomplete Scholar acknowledgement indexing or truncated workshop phrase."
+    )
+    year = fields.get("year") or None
+    venue = fields.get("venue") or ""
+
+    return {
+        "gsrank": None,
+        "num_citations": citations,
+        "author_pub_id": url,
+        "pub_url": url,
+        "_ack_match": note,
+        "_ack_field": SUPPLEMENTAL_MATCH_FIELD,
+        "_ack_source": SUPPLEMENTAL_MATCH_SOURCE,
+        "bib": {
+            "title": title,
+            "pub_year": year,
+            "author": authors,
+            "journal": venue,
+        },
+    }
+
+
+def load_supplemental_papers(path: Path) -> list[dict]:
+    text = path.read_text(encoding="utf-8")
+    blocks = re.split(r"\n\s*\n", text)
+    papers: list[dict] = []
+    for block in blocks:
+        pub = parse_supplemental_paper_block(block)
+        if pub is not None:
+            papers.append(pub)
+    return papers
+
+
+def enrich_supplemental_from_impact(
+    pubs: list[dict],
+    impact_json: Path = Path("results.json"),
+) -> list[dict]:
+    """Fill missing citation counts / metadata from impact results when URLs match."""
+    if not impact_json.exists():
+        return pubs
+    try:
+        data = json.loads(impact_json.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return pubs
+
+    by_url: dict[str, dict] = {}
+    for paper in data.get("papers", []):
+        url = normalize_paper_url(paper.get("scholar_id"))
+        if url:
+            by_url[url] = paper
+
+    enriched: list[dict] = []
+    for pub in pubs:
+        url = normalize_paper_url(pub.get("pub_url") or pub.get("author_pub_id"))
+        hit = by_url.get(url)
+        if not hit:
+            enriched.append(pub)
+            continue
+        pub = copy.deepcopy(pub)
+        if not pub.get("num_citations") and hit.get("citations") is not None:
+            pub["num_citations"] = int(hit["citations"])
+        bib = pub.setdefault("bib", {})
+        if (not bib.get("title") or bib.get("title") == url) and hit.get("title"):
+            bib["title"] = hit["title"]
+        if not bib.get("pub_year") and hit.get("year"):
+            bib["pub_year"] = hit["year"]
+        if not bib.get("author") and hit.get("authors"):
+            bib["author"] = [
+                a.strip() for a in str(hit["authors"]).split(",") if a.strip()
+            ]
+        if not bib.get("journal") and hit.get("venue"):
+            bib["journal"] = hit["venue"]
+        enriched.append(pub)
+    return enriched
+
+
+def merge_supplemental_into_raw_papers(
+    raw_papers: list[dict],
+    supplemental: list[dict],
+) -> tuple[list[dict], int]:
+    existing_urls = {
+        normalize_paper_url(pub.get("pub_url") or pub.get("author_pub_id"))
+        for pub in raw_papers
+    }
+    existing_urls.discard("")
+    existing_titles = {
+        normalize_title_for_match(pub.get("bib", {}).get("title", ""))
+        for pub in raw_papers
+    }
+    existing_titles.discard("")
+
+    merged = list(raw_papers)
+    added = 0
+    for pub in supplemental:
+        url = normalize_paper_url(pub.get("pub_url") or pub.get("author_pub_id"))
+        title_key = normalize_title_for_match(pub.get("bib", {}).get("title", ""))
+        if url and url in existing_urls:
+            continue
+        if title_key and title_key in existing_titles:
+            continue
+        merged.append(pub)
+        added += 1
+        if url:
+            existing_urls.add(url)
+        if title_key:
+            existing_titles.add(title_key)
+    return merged, added
+
+
+def apply_supplemental_papers(
+    raw_papers: list[dict],
+    cfg: RunConfig,
+    supplemental_path: Path | None,
+) -> list[dict]:
+    if cfg.mode != "acknowledgements" or supplemental_path is None:
+        return raw_papers
+    if not supplemental_path.exists():
+        log_progress(f"No supplemental papers file at {supplemental_path}; skipping.")
+        return raw_papers
+    try:
+        supplemental = load_supplemental_papers(supplemental_path)
+    except ValueError as exc:
+        raise ValueError(f"Invalid {supplemental_path}: {exc}") from exc
+    supplemental = enrich_supplemental_from_impact(supplemental)
+    merged, added = merge_supplemental_into_raw_papers(raw_papers, supplemental)
+    log_progress(
+        f"Supplemental list {supplemental_path}: {len(supplemental)} entries, "
+        f"{added} added to acknowledgements set."
+    )
+    return merged
 
 
 def load_papers_from_json(path: Path, cfg: RunConfig) -> tuple[list[dict], int | None, int]:
@@ -1807,7 +1982,9 @@ def format_results_md(
         footer = (
             "*Matches require case-sensitive Telluride plus neuromorphic and workshop "
             f"within {cfg.proximity_window} words in Scholar title or abstract snippets. "
-            "Acknowledgement-only mentions in full papers are not indexed by Scholar.*"
+            "Acknowledgement-only mentions in full papers are not indexed by Scholar. "
+            f"Papers listed in `{DEFAULT_SUPPLEMENTAL_PAPERS.name}` are merged in manually "
+            "when the acknowledgement form is incomplete or missing from Scholar snippets.*"
         )
     else:
         footer = (
@@ -1896,7 +2073,10 @@ def format_results_html(
 
     footer = (
         "Matches require case-sensitive Telluride plus neuromorphic and workshop "
-        f"within {cfg.proximity_window} words in Scholar title or abstract snippets."
+        f"within {cfg.proximity_window} words in Scholar title or abstract snippets. "
+        f"Papers listed in {html.escape(DEFAULT_SUPPLEMENTAL_PAPERS.name)} are merged "
+        "in manually when the acknowledgement form is incomplete or missing from "
+        "Scholar snippets."
         if cfg.mode == "acknowledgements"
         else "Metrics computed from Google Scholar search results matching "
         "&ldquo;telluride neuromorphic&rdquo;."
@@ -1992,6 +2172,560 @@ def format_results_html(
 """
 
 
+def papers_published_by_year(papers: list[Paper]) -> dict[int, int]:
+    """Count papers published in each calendar year."""
+    counts: dict[int, int] = {}
+    for paper in papers:
+        if not paper.year:
+            continue
+        try:
+            year = int(paper.year)
+        except ValueError:
+            continue
+        counts[year] = counts.get(year, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def load_logo_data_uri(logo_path: Path = SCHOLAR_PROFILE_LOGO) -> str | None:
+    if not logo_path.is_file():
+        return None
+    suffix = logo_path.suffix.lower().lstrip(".")
+    mime = {
+        "png": "image/png",
+        "jpg": "image/jpeg",
+        "jpeg": "image/jpeg",
+        "gif": "image/gif",
+        "webp": "image/webp",
+        "svg": "image/svg+xml",
+    }.get(suffix, "image/png")
+    encoded = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
+def format_papers_by_year_svg(year_counts: dict[int, int]) -> str:
+    if not year_counts:
+        return (
+            '<div class="gsc_rsb_cit_empty">'
+            "No publication years available for papers-per-year chart."
+            "</div>"
+        )
+
+    years = list(year_counts.keys())
+    values = [year_counts[year] for year in years]
+    max_value = max(values) or 1
+    chart_w = 220
+    chart_h = 120
+    pad_left = 8
+    pad_right = 8
+    pad_top = 8
+    pad_bottom = 28
+    plot_w = chart_w - pad_left - pad_right
+    plot_h = chart_h - pad_top - pad_bottom
+    bar_gap = 1
+    bar_w = max(2, (plot_w - bar_gap * (len(years) - 1)) / len(years))
+
+    bars: list[str] = []
+    for index, (year, value) in enumerate(zip(years, values)):
+        height = 0 if max_value <= 0 else (value / max_value) * plot_h
+        x = pad_left + index * (bar_w + bar_gap)
+        y = pad_top + plot_h - height
+        noun = "paper" if value == 1 else "papers"
+        title = html.escape(f"{year}: {format_count(value)} {noun}")
+        bars.append(
+            f'<rect class="gsc_bar" x="{x:.1f}" y="{y:.1f}" '
+            f'width="{bar_w:.1f}" height="{height:.1f}" data-year="{year}">'
+            f"<title>{title}</title></rect>"
+        )
+
+    label_years = [years[0], years[len(years) // 2], years[-1]] if len(years) >= 3 else years
+    labels: list[str] = []
+    for year in label_years:
+        index = years.index(year)
+        x = pad_left + index * (bar_w + bar_gap) + bar_w / 2
+        labels.append(
+            f'<text class="gsc_bar_label" x="{x:.1f}" y="{chart_h - 8}" '
+            f'text-anchor="middle">{year}</text>'
+        )
+
+    return f"""<div id="gsc_rsb_cit" class="gsc_rsb_cit">
+  <div class="gsc_rsb_cit_title">Papers published per year</div>
+  <svg viewBox="0 0 {chart_w} {chart_h}" width="100%" height="{chart_h}" role="img"
+       aria-label="Number of papers published each year">
+    {"".join(bars)}
+    {"".join(labels)}
+  </svg>
+  <div class="gsc_rsb_cit_note">
+    Count of matched papers by publication year (not citations received that year).
+  </div>
+</div>"""
+
+
+def format_scholar_profile_article_row(paper: Paper) -> str:
+    title = html.escape(paper.title)
+    if paper.scholar_id and paper.scholar_id.startswith(("http://", "https://")):
+        url = html.escape(paper.scholar_id, quote=True)
+        title_html = f'<a class="gsc_a_at" href="{url}">{title}</a>'
+    else:
+        title_html = f'<span class="gsc_a_at">{title}</span>'
+
+    meta_parts: list[str] = []
+    if paper.authors:
+        meta_parts.append(f'<div class="gs_gray">{html.escape(paper.authors)}</div>')
+    if paper.venue:
+        venue = html.escape(paper.venue)
+        year_suffix = f", {html.escape(paper.year)}" if paper.year else ""
+        meta_parts.append(f'<div class="gs_gray">{venue}{year_suffix}</div>')
+    elif paper.year:
+        meta_parts.append(f'<div class="gs_gray">, {html.escape(paper.year)}</div>')
+    if paper.match_source == SUPPLEMENTAL_MATCH_SOURCE:
+        meta_parts.append(
+            '<div class="gs_gray">Supplemental: incomplete Scholar acknowledgement form</div>'
+        )
+    meta_html = "\n".join(meta_parts)
+
+    cite_cell = format_count(paper.citations)
+    if paper.scholar_id and paper.scholar_id.startswith(("http://", "https://")):
+        cite_url = html.escape(paper.scholar_id, quote=True)
+        cite_cell = f'<a href="{cite_url}">{cite_cell}</a>'
+
+    year_cell = html.escape(paper.year) if paper.year else ""
+    return f"""<tr class="gsc_a_tr">
+  <td class="gsc_a_t">
+    {title_html}
+    {meta_html}
+  </td>
+  <td class="gsc_a_c gsc_a_c_y">{cite_cell}</td>
+  <td class="gsc_a_y">{year_cell}</td>
+</tr>"""
+
+
+def format_scholar_profile_html(
+    stats: ImpactStats,
+    cfg: RunConfig,
+    scholar_total: int | None,
+    scholar_scanned: int | None = None,
+    *,
+    json_source: str | None = None,
+) -> str:
+    now = datetime.now()
+    generated = f"{now.strftime('%B')} {now.day}, {now.year}"
+    papers = sorted(stats.papers, key=lambda paper: paper.citations, reverse=True)
+    article_rows = "\n".join(format_scholar_profile_article_row(paper) for paper in papers)
+    year_counts = papers_published_by_year(papers)
+    citations_chart = format_papers_by_year_svg(year_counts)
+
+    logo_uri = load_logo_data_uri()
+    if logo_uri:
+        photo_html = (
+            f'<img class="gsc_prf_pho" src="{logo_uri}" '
+            f'alt="{html.escape(SCHOLAR_PROFILE_NAME)} logo">'
+        )
+    else:
+        photo_html = '<div class="gsc_prf_pho gsc_prf_pho_fallback" aria-hidden="true">T</div>'
+
+    scholar_meta = ""
+    if scholar_total is not None:
+        scholar_meta = (
+            f"<p class=\"meta\">Scholar results (approx.): "
+            f"{format_count(scholar_total)}</p>"
+        )
+    scanned_meta = ""
+    if scholar_scanned is not None:
+        scanned_meta = (
+            f"<p class=\"meta\">Scholar hits scanned: "
+            f"{format_count(scholar_scanned)}</p>"
+        )
+
+    source_note = json_source or cfg.default_json_out.name
+    paper_count = format_count(len(papers))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(SCHOLAR_PROFILE_NAME)} - Google Scholar (styled)</title>
+  <style>
+    *, *::before, *::after {{
+      box-sizing: border-box;
+    }}
+    html {{
+      -webkit-text-size-adjust: 100%;
+    }}
+    body {{
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #222;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+    }}
+    a {{
+      color: #1a0dab;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }}
+    a:hover {{
+      text-decoration: underline;
+    }}
+    .gs_gray {{
+      color: #777;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }}
+    .gsc_wrap {{
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 12px 28px;
+    }}
+    .gsc_prf_w {{
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e5e5;
+    }}
+    .gsc_prf_pho {{
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      flex: 0 0 96px;
+      object-fit: cover;
+      border: 1px solid #e5e5e5;
+      background: #e8f4fc;
+    }}
+    .gsc_prf_pho_fallback {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a73e8;
+      font-size: 36px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #e8f0fe 0%, #c6dafc 100%);
+    }}
+    .gsc_prf_text {{
+      min-width: 0;
+      flex: 1 1 auto;
+    }}
+    .gsc_prf_in {{
+      font-size: 22px;
+      font-weight: normal;
+      margin: 0 0 4px;
+      color: #222;
+      overflow-wrap: anywhere;
+    }}
+    .gsc_prf_il {{
+      color: #222;
+      margin-bottom: 4px;
+    }}
+    .gsc_prf_int {{
+      color: #1a0dab;
+      margin-bottom: 8px;
+    }}
+    .meta {{
+      color: #777;
+      margin: 2px 0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }}
+    .gsc_bdy {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }}
+    .gsc_main {{
+      flex: 1 1 320px;
+      min-width: 0;
+      order: 1;
+    }}
+    .gsc_rsb {{
+      flex: 0 1 220px;
+      width: 220px;
+      max-width: 100%;
+      order: 2;
+    }}
+    .gsc_a_scroll {{
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }}
+    .gsc_a_t {{
+      width: 100%;
+      min-width: 280px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }}
+    .gsc_a_t thead th {{
+      text-align: left;
+      color: #777;
+      font-weight: normal;
+      font-size: 12px;
+      padding: 0 6px 8px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }}
+    .gsc_a_t thead th.cites {{
+      width: 64px;
+      text-align: right;
+    }}
+    .gsc_a_t thead th.year {{
+      width: 48px;
+      text-align: right;
+    }}
+    .gsc_a_tr td {{
+      vertical-align: top;
+      padding: 10px 6px 10px 0;
+      border-bottom: 1px solid #f1f1f1;
+    }}
+    .gsc_a_t .gsc_a_t {{
+      width: auto;
+    }}
+    td.gsc_a_t {{
+      width: auto;
+    }}
+    .gsc_a_at {{
+      font-size: 15px;
+      line-height: 1.3;
+      display: inline;
+      margin-bottom: 2px;
+    }}
+    .gsc_a_c {{
+      text-align: right;
+      color: #1a0dab;
+      white-space: nowrap;
+      font-size: 13px;
+    }}
+    .gsc_a_y {{
+      text-align: right;
+      color: #222;
+      white-space: nowrap;
+      font-size: 13px;
+    }}
+    .gsc_rsb_st {{
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }}
+    .gsc_rsb_st th,
+    .gsc_rsb_st td {{
+      padding: 4px 8px;
+      text-align: right;
+      border-bottom: 1px solid #e5e5e5;
+    }}
+    .gsc_rsb_st th:first-child,
+    .gsc_rsb_st td.label {{
+      text-align: left;
+      color: #777;
+      font-weight: normal;
+    }}
+    .gsc_rsb_st td.value {{
+      color: #1a0dab;
+      font-weight: bold;
+    }}
+    .gsc_rsb_h {{
+      font-size: 16px;
+      margin: 0 0 8px;
+      color: #222;
+    }}
+    .gsc_rsb_cit {{
+      margin-top: 4px;
+    }}
+    .gsc_rsb_cit_title {{
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }}
+    .gsc_rsb_cit svg {{
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 280px;
+      overflow: visible;
+    }}
+    .gsc_bar {{
+      fill: #777;
+    }}
+    .gsc_bar:hover {{
+      fill: #555;
+    }}
+    .gsc_bar_label {{
+      fill: #777;
+      font-size: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+    }}
+    .gsc_rsb_cit_note,
+    .gsc_rsb_cit_empty {{
+      color: #777;
+      font-size: 11px;
+      line-height: 1.35;
+      margin-top: 6px;
+    }}
+    .footer-note {{
+      margin-top: 20px;
+      color: #777;
+      font-size: 12px;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 10px;
+    }}
+    @media (max-width: 720px) {{
+      .gsc_wrap {{
+        padding: 12px 10px 20px;
+      }}
+      .gsc_bdy {{
+        flex-direction: column;
+        gap: 16px;
+      }}
+      .gsc_rsb {{
+        width: 100%;
+        flex: 1 1 auto;
+        order: 1;
+      }}
+      .gsc_main {{
+        order: 2;
+        flex: 1 1 auto;
+      }}
+      .gsc_rsb_cit svg {{
+        max-width: 100%;
+      }}
+      .gsc_prf_in {{
+        font-size: 20px;
+      }}
+      .gsc_a_at {{
+        font-size: 14px;
+      }}
+    }}
+    @media (max-width: 480px) {{
+      .gsc_prf_w {{
+        gap: 12px;
+      }}
+      .gsc_prf_pho {{
+        width: 72px;
+        height: 72px;
+        flex: 0 0 72px;
+      }}
+      .gsc_prf_pho_fallback {{
+        font-size: 28px;
+      }}
+      .gsc_a_t thead th.cites {{
+        width: 52px;
+      }}
+      .gsc_a_t thead th.year {{
+        width: 40px;
+      }}
+      .gsc_a_tr td {{
+        padding: 8px 4px 8px 0;
+      }}
+      .gsc_a_at {{
+        font-size: 13px;
+      }}
+      .gs_gray {{
+        font-size: 12px;
+      }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="gsc_wrap">
+    <div class="gsc_prf_w">
+      {photo_html}
+      <div class="gsc_prf_text">
+        <h1 class="gsc_prf_in">{html.escape(SCHOLAR_PROFILE_NAME)}</h1>
+        <div class="gsc_prf_il">{html.escape(SCHOLAR_PROFILE_AFFILIATION)}</div>
+        <div class="gsc_prf_int">{html.escape(SCHOLAR_PROFILE_INTERESTS)}</div>
+        <p class="meta">Search: {html.escape(stats.query)}</p>
+        <p class="meta">Updated: {html.escape(generated)}</p>
+        <p class="meta">Papers listed: {paper_count} (all matches)</p>
+        {scholar_meta}
+        {scanned_meta}
+      </div>
+    </div>
+
+    <div class="gsc_bdy">
+      <div class="gsc_main">
+        <div class="gsc_a_scroll">
+          <table class="gsc_a_t">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th class="cites">Cited by</th>
+                <th class="year">Year</th>
+              </tr>
+            </thead>
+            <tbody>
+{article_rows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="gsc_rsb">
+        <h2 class="gsc_rsb_h">Cited by</h2>
+        <table class="gsc_rsb_st">
+          <thead>
+            <tr>
+              <th></th>
+              <th>All</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Citations</td>
+              <td class="value">{format_count(stats.total_citations)}</td>
+            </tr>
+            <tr>
+              <td class="label">h-index</td>
+              <td class="value">{stats.h_index}</td>
+            </tr>
+            <tr>
+              <td class="label">i10-index</td>
+              <td class="value">{stats.i10_index}</td>
+            </tr>
+          </tbody>
+        </table>
+        {citations_chart}
+      </aside>
+    </div>
+
+    <p class="footer-note">
+      Styled summary of all {paper_count} papers from {html.escape(source_note)}.
+      Metrics: {html.escape(format_h_index_summary(stats.h_index))};
+      {html.escape(format_i10_index_summary(stats.i10_index))}.
+      Mobile layout stacks metrics above the paper list for Google Sites embeds.
+    </p>
+  </div>
+</body>
+</html>
+"""
+
+
+def write_scholar_profile_html(
+    path: Path,
+    stats: ImpactStats,
+    cfg: RunConfig,
+    scholar_total: int | None,
+    scholar_scanned: int | None = None,
+    *,
+    json_source: Path | None = None,
+) -> None:
+    path.write_text(
+        format_scholar_profile_html(
+            stats,
+            cfg,
+            scholar_total,
+            scholar_scanned,
+            json_source=json_source.name if json_source else None,
+        ),
+        encoding="utf-8",
+    )
+    log_progress(f"Wrote {path}")
+
+
 def write_results_md(
     md_out: Path,
     stats: ImpactStats,
@@ -2051,6 +2785,7 @@ def write_results(
     *,
     partial: bool = False,
     note: str = "",
+    scholar_profile_out: Path | None = None,
 ) -> None:
     payload = {
         "mode": cfg.mode,
@@ -2085,6 +2820,15 @@ def write_results(
         partial=partial,
         note=note,
     )
+    if scholar_profile_out is not None:
+        write_scholar_profile_html(
+            scholar_profile_out,
+            stats,
+            cfg,
+            scholar_total,
+            scholar_scanned,
+            json_source=json_out,
+        )
 
 
 def print_summary(
@@ -2258,6 +3002,33 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Rewrite MD/HTML from --json-out without fetching (no web lookups)",
     )
+    parser.add_argument(
+        "--scholar-profile-out",
+        type=Path,
+        default=Path("scholar-profile.html"),
+        metavar="PATH",
+        help="Write Google Scholar-style profile HTML (default: scholar-profile.html)",
+    )
+    parser.add_argument(
+        "--no-scholar-profile",
+        action="store_true",
+        help="Skip scholar-profile.html generation",
+    )
+    parser.add_argument(
+        "--supplemental",
+        type=Path,
+        default=DEFAULT_SUPPLEMENTAL_PAPERS,
+        metavar="PATH",
+        help=(
+            "Acknowledgements mode: merge papers from this list that miss Scholar "
+            f"proximity search (default: {DEFAULT_SUPPLEMENTAL_PAPERS})"
+        ),
+    )
+    parser.add_argument(
+        "--no-supplemental",
+        action="store_true",
+        help="Acknowledgements mode: do not merge missing-from-search-papers.txt",
+    )
     args = parser.parse_args(argv)
 
     scraperapi_key = args.scraperapi_key or os.environ.get(SCRAPERAPI_ENV_VAR)
@@ -2280,6 +3051,8 @@ def main(argv: list[str] | None = None) -> int:
     scholar_scanned_hint = 0
     checkpoint_complete = False
     scholar_host = normalize_scholar_host(args.scholar_host)
+    scholar_profile_out = None if args.no_scholar_profile else args.scholar_profile_out
+    supplemental_path = None if args.no_supplemental else args.supplemental
 
     if args.import_scholar_html:
         if not args.import_scholar_html.is_dir():
@@ -2290,6 +3063,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.import_scholar_html,
                 cfg,
             )
+            raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1
@@ -2302,6 +3076,7 @@ def main(argv: list[str] | None = None) -> int:
             cfg,
             scholar_total_hint,
             scholar_scanned_hint,
+            scholar_profile_out=scholar_profile_out,
         )
         write_checkpoint(
             args.checkpoint,
@@ -2318,7 +3093,17 @@ def main(argv: list[str] | None = None) -> int:
         if not args.json_out.exists():
             print(f"No papers to export. Ensure {args.json_out} exists.", file=sys.stderr)
             return 1
-        stats, scholar_total_hint, scholar_scanned_hint, cfg = load_stats_from_json(args.json_out, cfg)
+        try:
+            _, _, _, cfg = load_stats_from_json(args.json_out, cfg)
+            raw_papers, scholar_total_hint, scholar_scanned_hint = load_papers_from_json(
+                args.json_out,
+                cfg,
+            )
+            raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        stats = build_stats(raw_papers, cfg)
         write_results(
             args.json_out,
             args.md_out,
@@ -2327,6 +3112,7 @@ def main(argv: list[str] | None = None) -> int:
             cfg,
             scholar_total_hint,
             scholar_scanned_hint,
+            scholar_profile_out=scholar_profile_out,
         )
         print_summary(stats, cfg, scholar_scanned=scholar_scanned_hint)
         return 0
@@ -2374,6 +3160,7 @@ def main(argv: list[str] | None = None) -> int:
             log_progress(f"Error: {exc}")
             return 1
 
+        raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
         stats = build_stats(raw_papers, cfg)
         write_results(
             args.json_out,
@@ -2385,6 +3172,7 @@ def main(argv: list[str] | None = None) -> int:
             scholar_scanned_hint,
             partial=interrupted,
             note="author fill interrupted" if interrupted else "",
+            scholar_profile_out=scholar_profile_out,
         )
         write_checkpoint(
             args.checkpoint,
@@ -2427,6 +3215,7 @@ def main(argv: list[str] | None = None) -> int:
             args.max_papers = max(0, args.max_papers - len(raw_papers))
             if args.max_papers == 0:
                 log_progress("Checkpoint already satisfies --max-papers.")
+                raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
                 stats = build_stats(raw_papers, cfg)
                 write_results(
                     args.json_out,
@@ -2436,11 +3225,13 @@ def main(argv: list[str] | None = None) -> int:
                     cfg,
                     scholar_total_hint,
                     scholar_scanned_hint,
+                    scholar_profile_out=scholar_profile_out,
                 )
                 print_summary(stats, cfg, scholar_scanned=scholar_scanned_hint)
                 return 0
         if checkpoint_complete and raw_papers and not args.fill_authors:
             log_progress("Checkpoint is complete; skipping fetch.")
+            raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
             stats = build_stats(raw_papers, cfg)
             write_results(
                 args.json_out,
@@ -2450,6 +3241,7 @@ def main(argv: list[str] | None = None) -> int:
                 cfg,
                 scholar_total_hint,
                 scholar_scanned_hint,
+                scholar_profile_out=scholar_profile_out,
             )
             print_summary(stats, cfg, scholar_scanned=scholar_scanned_hint)
             return 0
@@ -2491,6 +3283,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         if raw_papers:
+            raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
             stats = build_stats(raw_papers, cfg)
             write_results(
                 args.json_out,
@@ -2502,6 +3295,7 @@ def main(argv: list[str] | None = None) -> int:
                 scholar_scanned_hint,
                 partial=True,
                 note="fetch failed; showing checkpoint",
+                scholar_profile_out=scholar_profile_out,
             )
             print_summary(
                 stats,
@@ -2513,6 +3307,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return 1
     raw_papers.extend(fetched)
+    raw_papers = apply_supplemental_papers(raw_papers, cfg, supplemental_path)
     stats = build_stats(raw_papers, cfg)
     scholar_total = scholar_total or scholar_total_hint
 
@@ -2538,6 +3333,7 @@ def main(argv: list[str] | None = None) -> int:
             scholar_scanned,
             partial=True,
             note="interrupted before fetch completed",
+            scholar_profile_out=scholar_profile_out,
         )
     else:
         write_results(
@@ -2548,6 +3344,7 @@ def main(argv: list[str] | None = None) -> int:
             cfg,
             scholar_total,
             scholar_scanned,
+            scholar_profile_out=scholar_profile_out,
         )
     if interrupted:
         write_checkpoint(

@@ -101,6 +101,8 @@ Writes `results-ack.json`, `results-ack.md`, and `results-ack.html`.
 
 By default, papers with **fewer than 2 citations** are dropped (`--min-citations 2`). Use `--min-citations 0` to keep everything.
 
+Papers that acknowledge the workshop but miss Scholar proximity (truncated snippets, incomplete phrases like “Neuromorphic Workshop”) can be listed in `missing-from-search-papers.txt` and are merged into acknowledgements outputs automatically. Use `--no-supplemental` to skip.
+
 Regenerate MD/HTML from JSON without network:
 
 ```bash
@@ -188,6 +190,7 @@ Search query: `Telluride AROUND(20) neuromorphic AROUND(20) workshop` (see [manu
 
 - `--mode impact|acknowledgements` — citation metrics or workshop acknowledgement search
 - `--import-scholar-html DIR` — build results from saved Scholar HTML (no network; skips `[CITATION]` rows)
+- `--supplemental PATH` / `--no-supplemental` — acknowledgements: merge or skip `missing-from-search-papers.txt`
 - `--export-only` — rewrite `results.md` / `results.html` from `results.json` (no web lookups)
 - `--resume` — continue from `checkpoint.json` after an interrupt
 - `--delay 2.0` — pause between live-crawl page fetches

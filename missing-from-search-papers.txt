@@ -1,0 +1,24 @@
+# Papers that acknowledge the Telluride Neuromorphic workshop (or close variants)
+# but are missing from acknowledgements results because Scholar snippets omit the
+# full acknowledgement form, or the paper only names a truncated workshop phrase.
+#
+# These entries are merged into acknowledgements outputs (results-ack.*, scholar-profile.html).
+#
+# Format: blank-line-separated blocks. First non-comment line of each block is the URL.
+# Optional fields (one per line): title, year, citations, authors, venue, note
+
+https://www.nature.com/articles/s41467-024-52259-9
+title: Neuromorphic intermediate representation: A unified instruction set for interoperable brain-inspired computing
+year: 2024
+citations: 118
+authors: JE Pedersen, S Abreu, M Jobst, G Lenz, V Fra
+venue: Nature Communications
+note: Full-text Acknowledgements cite the Telluride Neuromorphic Cognition Engineering Workshop; Scholar's abstract snippet has neuromorphic only (no Telluride/workshop), so the local proximity filter drops it even when the paper appears in AROUND search HTML.
+
+https://www.jstage.jst.go.jp/article/ast/41/1/41_E19257/_pdf/-char/ja
+title: Musical expertise enhances the cortical tracking of the acoustic envelope during naturalistic music listening
+year: 2020
+citations: 25
+authors: GM Di Liberto, C Pelofi, S Shamma, A de Cheveigné
+venue: Acoustical Science and Technology
+note: Acknowledgements name only "Neuromorphic Workshop" without Telluride — incomplete form for the Telluride+neuromorphic+workshop proximity search.

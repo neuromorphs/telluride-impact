@@ -1,6 +1,6 @@
 # Telluride Neuromorphic — Google Scholar Impact
 
-*Updated: July 12, 2026*
+*Updated: July 13, 2026*
 
 **Search query:** "telluride neuromorphic"
 **Scholar results (approx.):** 332
